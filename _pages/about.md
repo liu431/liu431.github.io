@@ -8,13 +8,13 @@ I am a data product developer working on policy analysis software at [REMI](http
 Previously, I attended [UChicago's MA in Computational Social Science Program](https://macss.uchicago.edu/) to learn how to analyze social behaviors in the era of big data through the lens of an economics framework. I mastered mathematical modeling and economic thinking as an undergraduate at [IU Bloomington](https://www.indiana.edu/).
 
 ## My technical skills
-Languages: Python, Java, Javascript, HTML, CSS
-Databases: SQL Server, MySQL, PostgreSQL
-Web frameworks: Flask, R Shiny
-Cloud platforms: Azure, AWS
-Version control: Git, Bitbucket
-Statistical packages: R, Stata
-Modeling: Econometrics, Causal Inference, Machine Learning, NLP, Social Networks, Spatial Statistics
+* Languages: Python, Java, Javascript, HTML, CSS
+* Databases: SQL Server, MySQL, PostgreSQL
+* Web frameworks: Flask, R Shiny
+* Cloud platforms: Azure, AWS
+* Version control: Git, Bitbucket
+* Statistical packages: R, Stata
+* Modeling: Econometrics, Causal Inference, Machine Learning, Social Networks, Spatial Statistics
 
 ## What's new?
 
