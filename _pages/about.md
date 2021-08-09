@@ -3,27 +3,14 @@ title: "About"
 permalink: /about/
 
 ---
+I am a data product developer working on policy analysis software at [REMI](https://www.remi.com/). I enjoy applying technology to help empower people and achieve better business outcomes. I am passionate about software development, data science, econometrics, and cloud computing. I keep a growth mindset and am always open to learn new things & make new connections.
 
-## About Li
+Previously, I attended [UChicago's MA in Computational Social Science Program](https://macss.uchicago.edu/) to learn how to analyze social behaviors in the era of big data through the lens of an economics framework. I mastered mathematical modeling and economic thinking as an undergraduate at [IU Bloomington](https://www.indiana.edu/).
 
-I’m an apsiring data scientist who is about to graduate in June 2020. I specialize in quantitative marketing and economics, applying machine learning and econometric methods to better understand consumer behavior and inform business decisions from the large data. Currently, I am working on master's degree in [Computational Social Science  at the University of Chicago](https://macss.uchicago.edu/). Before that, I completed BS in Mathematics and BA in Economics at [Indiana University Bloomington](https://www.indiana.edu/) in three years.
-
-I am actively looking for data science and business analytics full-time positions to start my career after graduation in June 2020! Feel free to shoot me an email or schedule a time to chat ([link](https://calendly.com/lliu95877
-)) if you are looking for a creative problem solver.
-
-
-
-## In a nutshell
-
-• A numbers guy and also a people person
-
-• Geek in marketing analytics, causal inference, machine learning, consumer behavior, and computational methods
-
-• Problem solver with interdisciplinary background
 
 ## What's new?
 
-Since April 2020, I am taking Algorithmic Marketing Lab class and working on an analytics project for my team's client Grubhub Inc.
+Since August 2021, I will start working on the online master's degree in Computer Science at Georgia Tech to further my understanding of modern computing.
 
 ## Favourite Quote
 
