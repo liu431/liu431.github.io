@@ -58,6 +58,8 @@ a.card:hover { transform:translateY(-3px); box-shadow:0 10px 28px rgba(23,33,43,
 .journey .badge { width:48px; height:48px; border-radius:50%; display:grid; place-items:center; color:#fff; font-weight:700; font-size:15px; }
 .journey .hl { display:block; font-size:18px; line-height:1.4; margin:4px 0 2px; } .journey .role { font-size:14px; color:var(--accent); }
 .prose .journey p { margin:2px 0 0; color:var(--soft); }
+.prose table { display:block; overflow-x:auto; border-collapse:collapse; font-size:13px; } .prose th, .prose td { border:1px solid var(--line); padding:4px 10px; }
+.prose math[display=block] { overflow-x:auto; margin:12px 0; } .prose a { overflow-wrap:anywhere; }
 .prose h3 { margin-top:32px; line-height:1.4; }
 .prose pre { overflow-x:auto; padding:16px; border-radius:12px; }
 .prose blockquote { margin:24px 0; padding:4px 20px; border-left:4px solid var(--accent); background:var(--tint); border-radius:0 12px 12px 0; }

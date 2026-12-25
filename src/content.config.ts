@@ -15,6 +15,7 @@ const posts = defineCollection({
     translated: z.boolean().default(false), // 本语言版本是翻译
     external: z.boolean().default(false),   // 全文还在别处
     draft: z.boolean().default(false),
+    links: z.array(z.object({ label: z.string(), url: z.string() })).optional(), // 论文、slides、代码等
   }),
 });
 
