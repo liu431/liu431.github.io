@@ -30,7 +30,7 @@ export const ui = {
     fallback: '', back: 'All content', connect: 'Find me elsewhere',
     contentIntro: "What I have written, recorded and built, newest first.", watchOn: 'Watch on', bilibili: 'Bilibili',
     appsIntro: "Tools I built to solve my own problems.",
-    openApp: 'Read more', journey: 'My route', kinds: { data: 'Data', code: 'Code', math: 'Math' }, certs: 'Certifications', code: 'Code', notFound: 'Page not found',
+    openApp: 'Read more', journey: 'My route', kinds: { data: 'Data', code: 'Code', math: 'Math' }, talks: 'Talks and teaching', certs: 'Certifications', code: 'Code', notFound: 'Page not found',
     search: 'Search', searchHint: 'Search a topic, e.g. LLM, system design, eyes', found: '{n} results', noResult: 'Nothing found. Try another word.', searchError: 'Search failed to load. Please refresh.',
   },
   zh: {
@@ -58,7 +58,7 @@ export const ui = {
     fallback: '这篇文章暂时还没有中文版。', back: '全部内容', connect: '在其他地方找到我',
     contentIntro: "写过的、录过的、做过的，按时间从新到旧。", watchOn: '观看：', bilibili: '哔哩哔哩',
     appsIntro: "为了解决我自己的问题做的小工具。",
-    openApp: '了解更多', journey: '一路走来', kinds: { data: '数据', code: '代码', math: '数学' }, certs: '专业认证', code: '代码', notFound: '页面不存在',
+    openApp: '了解更多', journey: '一路走来', kinds: { data: '数据', code: '代码', math: '数学' }, talks: '演讲与教学', certs: '专业认证', code: '代码', notFound: '页面不存在',
     search: '搜索', searchHint: '搜索主题，例如：大模型、系统设计、护眼', found: '找到 {n} 条结果', noResult: '没有找到，换个词试试。', searchError: '搜索加载失败，请刷新页面。',
   },
 } as const;
