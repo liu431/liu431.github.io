@@ -1,0 +1,27 @@
+---
+import { ui, type Lang } from '../i18n';
+import { fmtDate } from '../posts';
+import type { Item } from '../feed';
+const { items, lang } = Astro.props as { items: Item[]; lang: Lang };
+const t = ui[lang];
+---
+<ul class="feed">
+  {items.map((i) => (
+    <li data-cat={i.category} data-url={i.url}>
+      <a href={i.url} target={i.type === 'project' ? '_blank' : undefined}>
+        <div>
+          <div class="meta">
+            {i.when ? <time>{i.when}</time> : i.date && <time>{fmtDate(i.date, lang)}</time>}
+            <span class="tag">{t.cats[i.category]}</span>
+            <span>{i.type === 'video' ? `▶ ${t.video}` : i.type === 'project' ? t.project : t.article}</span>
+            {i.source && <span>{i.source} ↗</span>}
+          </div>
+          <h3>{i.title}</h3>
+          {i.description && <p>{i.description}</p>}
+        </div>
+        {i.image && <img src={i.image} alt="" loading="lazy" />}
+      </a>
+      {i.links && <div class="links">{i.links.map((l) => <a href={l.url} target="_blank">{l.label}</a>)}</div>}
+    </li>
+  ))}
+</ul>

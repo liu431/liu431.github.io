@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import Feed from '../../components/Feed.astro';
+import { ui, langPaths, type Lang, prefix } from '../../i18n';
+import { getFeed } from '../../feed';
+export const getStaticPaths = langPaths;
+const lang = Astro.props.lang as Lang;
+const t = ui[lang];
+const items = await getFeed(lang);
+const cats = Object.entries(t.cats).filter(([k]) => items.some((i) => i.category === k));
+---
+<Base lang={lang} title={t.content}>
+  <h1>{t.content}</h1>
+  <p class="sub">{t.contentIntro}</p>
+  <input id="q" class="searchbox" type="search" placeholder={t.searchHint} aria-label={t.search} autocomplete="off" />
+  <div class="chips">
+    <button class="on" data-f="">{t.allCats} {items.length}</button>
+    {cats.map(([k, v]) => <button data-f={k}>{v} {items.filter((i) => i.category === k).length}</button>)}
+  </div>
+  <p id="status" class="sub" aria-live="polite" data-search={`${prefix(lang)}/search.json`} data-found={t.found} data-none={t.noResult} data-error={t.searchError}></p>
+  <Feed items={items} lang={lang} />
+</Base>
+<script>
+  import { search, type Doc } from '../../search';
+  const chips = document.querySelectorAll<HTMLButtonElement>('.chips button');
+  const input = document.querySelector<HTMLInputElement>('#q')!;
+  const status = document.querySelector<HTMLElement>('#status')!;
+  const list = document.querySelector<HTMLElement>('.feed')!;
+  const rows = [...list.querySelectorAll<HTMLElement>('li')]; // 原始顺序：按时间
+  let docs: Doc[] = [];
+  let cat = '';
+
+  // 搜索词和主题筛选同时生效；有搜索词时按相关度排序
+  function show() {
+    const q = input.value.trim();
+    const ready = q && docs.length;
+    const rank = new Map(ready ? search(docs, q).map((r, i) => [r.doc.url, i]) : []);
+    const ordered = ready ? [...rows].sort((a, b) => (rank.get(a.dataset.url!) ?? 1e9) - (rank.get(b.dataset.url!) ?? 1e9)) : rows;
+    let n = 0;
+    for (const li of ordered) {
+      li.hidden = (!!cat && li.dataset.cat !== cat) || (!!ready && !rank.has(li.dataset.url!));
+      if (!li.hidden) n++;
+      list.append(li);
+    }
+    chips.forEach((c) => c.classList.toggle('on', c.dataset.f === cat));
+    status.textContent = ready ? (n ? status.dataset.found!.replace('{n}', String(n)) : status.dataset.none!) : '';
+    const url = (q ? `?q=${encodeURIComponent(q)}` : location.pathname) + (cat ? `#${cat}` : '');
+    history.replaceState(null, '', url);
+    const other = document.querySelector<HTMLAnchorElement>('a.lang')!;
+    other.href = other.pathname + location.search + location.hash; // 切换语言时保留搜索和筛选
+  }
+
+  chips.forEach((c) => c.addEventListener('click', () => { cat = c.dataset.f!; show(); }));
+  // 重新输入搜索词时回到“全部”，避免之前选的分类把结果挡住
+  input.addEventListener('input', () => { cat = ''; show(); });
+  const initial = location.hash.slice(1);
+  if ([...chips].some((c) => c.dataset.f === initial)) cat = initial;
+  input.value = new URLSearchParams(location.search).get('q') ?? '';
+  show();
+  fetch(status.dataset.search!)
+    .then((r) => { if (!r.ok) throw new Error(); return r.json(); })
+    .then((d) => { docs = d; show(); })
+    .catch(() => { status.textContent = status.dataset.error!; });
+</script>

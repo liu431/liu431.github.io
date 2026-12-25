@@ -1,0 +1,54 @@
+---
+import { ui, prefix, type Lang } from '../i18n';
+import { links } from '../data/site';
+import '../styles/global.css';
+interface Props { lang: Lang; title?: string; description?: string; image?: string; type?: string }
+const { lang, title, description, image = '/images/share.jpg', type = 'website' } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'en' ? 'zh' : 'en';
+const path = Astro.url.pathname;
+const swap = (l: Lang) => (path.startsWith('/404') ? `${prefix(l)}/` : prefix(l) + path.replace(/^\/zh(?=\/)/, ''));
+const abs = (p: string) => new URL(p, Astro.site).href;
+const fullTitle = title ? `${title} · ${t.name}` : `${t.name} · ${t.tagline}`;
+const desc = description ?? t.tagline;
+const nav = [['', t.home], ['content/', t.content], ['apps/', t.apps], ['about/', t.about]];
+---
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={desc} />
+  <link rel="canonical" href={abs(path)} />
+  <link rel="alternate" hreflang="en" href={abs(swap('en'))} />
+  <link rel="alternate" hreflang="zh-CN" href={abs(swap('zh'))} />
+  <link rel="alternate" type="application/rss+xml" title={t.name} href={`${prefix(lang)}/rss.xml`} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content={title ?? t.name} />
+  <meta property="og:description" content={desc} />
+  <meta property="og:type" content={type} />
+  <meta property="og:url" content={abs(path)} />
+  <meta property="og:image" content={abs(image)} />
+</head>
+<body>
+  <header class="site">
+    <div class="wrap bar">
+      <a class="brand" href={`${prefix(lang)}/`}>Li Liu<span>.</span></a>
+      <nav>
+        {nav.map(([p, label]) => {
+          const href = `${prefix(lang)}/${p}`;
+          const on = p ? path.startsWith(href) || (p === 'content/' && /\/(blog|videos)\//.test(path)) : path === href;
+          return <a href={href} class:list={{ on }}>{label}</a>;
+        })}
+      </nav>
+      <a class="lang" href={swap(other)} hreflang={other}>{t.other}</a>
+    </div>
+  </header>
+  <main class="wrap"><slot /></main>
+  <footer class="wrap">
+    <p>{t.connect}</p>
+    <div class="links">{links.map(([n, u]) => <a href={u} rel="me noopener">{n}</a>)}<a href={`${prefix(lang)}/rss.xml`}>RSS</a></div>
+  </footer>
+</body>
+</html>

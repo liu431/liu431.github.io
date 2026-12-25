@@ -1,0 +1,31 @@
+---
+import Base from '../../../layouts/Base.astro';
+import videos from '../../../data/videos.json';
+import { ui, langs, type Lang, prefix } from '../../../i18n';
+import { fmtDate } from '../../../posts';
+export function getStaticPaths() {
+  return langs.flatMap((lang) => videos.map((v) => ({ params: { lang: lang === 'en' ? undefined : lang, id: v.id }, props: { video: v, lang } })));
+}
+const lang = Astro.props.lang as Lang;
+const { video } = Astro.props as { video: (typeof videos)[number] };
+const t = ui[lang];
+const title = (lang === 'zh' && video.titleZh) || video.title;
+const image = `/images/videos/${video.id}.jpg`;
+const youtube = `https://www.youtube.com/watch?v=${video.id}`;
+const bili = video.bilibili && `https://www.bilibili.com/video/${video.bilibili}/`;
+// 中文页优先给 B 站
+const sources = [[t.bilibili, bili], ['YouTube', youtube]].filter(([, u]) => u) as [string, string][];
+if (lang === 'en') sources.reverse();
+---
+<Base lang={lang} title={title} description={video[lang]} image={image}>
+  <article class="prose">
+    <a class="back" href={`${prefix(lang)}/content/`}>← {t.back}</a>
+    <div class="meta"><span class="tag">{t.cats[video.category as keyof typeof t.cats]}</span><span>{fmtDate(video.date ? new Date(video.date) : undefined, lang)}</span></div>
+    <h1>{title}</h1>
+    {lang === 'zh' && video.bilibili
+      ? <iframe class="player" src={`https://player.bilibili.com/player.html?bvid=${video.bilibili}&autoplay=0`} title={title} loading="lazy" allowfullscreen></iframe>
+      : <a href={sources[0][1]} target="_blank" rel="noopener"><img class="player" src={image} alt={title} /></a>}
+    <p>{video[lang]}</p>
+    <p class="actions">{sources.map(([name, url], n) => <a class:list={['btn', { ghost: n > 0 }]} href={url} target="_blank" rel="noopener">{t.watchOn} {name} ↗</a>)}</p>
+  </article>
+</Base>

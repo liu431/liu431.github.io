@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { apps } from '../../data/site';
+import { ui, langPaths, type Lang } from '../../i18n';
+export const getStaticPaths = langPaths;
+const lang = Astro.props.lang as Lang;
+const t = ui[lang];
+---
+<Base lang={lang} title={t.apps}>
+  <h1>{t.apps}</h1><p class="sub">{t.appsIntro}</p>
+  <div class="grid">
+    {apps.map((a) => (
+      <a class="card flat" href={a.url(lang)}>
+        <div class="body"><h3>{a[lang][0]}</h3><p>{a[lang][1]}</p><div class="meta">{t.openApp} →</div></div>
+      </a>
+    ))}
+  </div>
+</Base>

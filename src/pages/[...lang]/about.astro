@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import RouteMap from '../../components/RouteMap.astro';
+import { resume, links } from '../../data/site';
+import { ui, langPaths, type Lang } from '../../i18n';
+export const getStaticPaths = langPaths;
+const lang = Astro.props.lang as Lang;
+const t = ui[lang];
+---
+<Base lang={lang} title={t.about}>
+  <div class="prose">
+    <h1>{t.about}</h1>
+    <p class="lead">{t.tagline}</p>
+    <p>{t.intro}</p>
+    <div class="links">{links.map(([n, u]) => <a href={u}>{n}</a>)}</div>
+    <h2>{t.edgesTitle}</h2>
+    <ul>{t.edges.map(([h, p]) => <li><strong>{h}</strong>{lang === 'zh' ? '：' : ': '}{p}</li>)}</ul>
+    <h2>{t.journey}</h2>
+    <RouteMap lang={lang} />
+    <ul class="journey">
+      {resume.journey.map((x) => (
+        <li>
+          <span class="badge" style={`background:${x.badge[1]}`} aria-hidden="true">{x.badge[0]}</span>
+          <div>
+            <div class="meta"><time>{x.when}</time>{x.kind.map((k) => <span class="tag">{t.kinds[k as keyof typeof t.kinds]}</span>)}</div>
+            <strong class="hl">{x.hl[lang]}</strong>
+            <div class="role">{lang === 'zh' && x.zhOrg ? x.zhOrg : x.org} · {x[lang][0]}</div>
+            <p>{x[lang][1]}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <h2>{t.certs}</h2>
+    <ul>{resume.certs.map((c) => <li>{c}</li>)}</ul>
+  </div>
+</Base>

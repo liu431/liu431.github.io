@@ -1,0 +1,211 @@
+[
+ {
+  "id": "JkmnwMAFzB0",
+  "title": "How Is Claude Code Designed? Learnings from Anthropic Engineering Blog",
+  "date": "2026-11-20",
+  "category": "ai",
+  "zh": "Claude Code 是怎么设计的？用图讲清 agent 循环、提示词缓存、上下文管理、工具与 MCP、安全机制和子智能体。内容来自 Anthropic 工程博客和官方文档。",
+  "en": "How Claude Code is designed, explained visually: the agent loop, prompt caching, context, tools and MCP, safety and subagents, based on Anthropic's engineering blog and docs.",
+  "titleZh": "Claude Code 是怎么设计的？读 Anthropic 工程博客的收获"
+ },
+ {
+  "id": "CVhPpsF4SfU",
+  "title": "Token Economics Triangle - LLM Cost Optimization and Balance for Speed, Quality, Cost",
+  "date": "2026-11-13",
+  "category": "ai",
+  "zh": "最新的模型很贵。生产环境里每个任务都想要又快、又好、又便宜，但只能占两样。聊聊批处理、快速模式、小模型微调和自建 GPU 各自什么时候划算。",
+  "en": "Every task wants low latency, high quality and low cost, and you only get two. When batch APIs, fast modes, small fine-tuned models or self-hosting pay off.",
+  "titleZh": "Token 经济学三角：在速度、质量和成本之间优化 LLM 开销"
+ },
+ {
+  "id": "AtICRx6Fvz8",
+  "title": "An International Student’s Tech Career as a Video Game: H-1B, PERM, Layoffs, AI",
+  "date": "2026-11-12",
+  "category": "career",
+  "zh": "一个留学生在美国科技行业的经历，做成了 16-bit 游戏：找工作、面试、H-1B 抽签、PERM、裁员、60 天宽限期，最终 Boss 是 AI Agent。",
+  "en": "One international student's career in US tech, played as a 16-bit video game: job hunt, interviews, the H-1B lottery, PERM, a layoff, and a final boss, an AI agent.",
+  "titleZh": "美漂西游记",
+  "bilibili": "BV1KAss6yEZP"
+ },
+ {
+  "id": "SAG7U-TwLjw",
+  "title": "Mental Model of Agentic Coding | AI Fatigue | Vibe Coding Burnout | Software Engineer Productivity",
+  "date": "2026-02-26",
+  "category": "ai",
+  "zh": "像带实习生一样带 AI 编程工具：上下文工程、PR 模式，以及如何避免 AI 疲劳。",
+  "en": "Managing AI coding tools like smart interns: context engineering, PR mode, and avoiding AI fatigue.",
+  "titleZh": "智能体编程的思维模型：AI 疲劳、Vibe Coding 倦怠与工程师效率"
+ },
+ {
+  "id": "ryIIpoz3NvM",
+  "title": "Course Review of Agentic AI by Andrew Ng on DeepLearning.AI",
+  "date": "2026-01-11",
+  "category": "ai",
+  "zh": "吴恩达在 DeepLearning.AI 上的 Agentic AI 课程测评。",
+  "en": "My review of Andrew Ng's Agentic AI course on DeepLearning.AI.",
+  "titleZh": "课程评测：吴恩达在 DeepLearning.AI 的 Agentic AI"
+ },
+ {
+  "id": "vVHZgwvFojU",
+  "title": "How to get into AI in 2026",
+  "date": "2026-01-01",
+  "category": "career",
+  "zh": "分享进入 AI 领域的几条经过验证的原则。",
+  "en": "Proven principles for getting into AI in 2026.",
+  "titleZh": "2026 年如何进入 AI 领域"
+ },
+ {
+  "id": "c9u1Vk_u988",
+  "title": "AI Engineering Chapter 10 Review & Discussion - Architecture and User Feedback",
+  "date": "2025-04-13",
+  "category": "ai",
+  "zh": "《AI Engineering》读书会第 10 章：系统架构与用户反馈。",
+  "en": "AI Engineering book club, chapter 10: architecture and user feedback.",
+  "titleZh": "AI Engineering 读书会 第 10 章：系统架构与用户反馈",
+  "series": "ai-engineering-book-club"
+ },
+ {
+  "id": "L91A2BWplRE",
+  "title": "AI Engineering Chapter 9 Review & Discussion - Inference Optimization",
+  "date": "2025-04-05",
+  "category": "ai",
+  "zh": "《AI Engineering》读书会第 9 章：推理优化。主讲：Mir Ali。",
+  "en": "AI Engineering book club, chapter 9: inference optimization, presented by Mir Ali.",
+  "titleZh": "AI Engineering 读书会 第 9 章：推理优化",
+  "series": "ai-engineering-book-club"
+ },
+ {
+  "id": "YAsjJB1Pg_A",
+  "title": "AI Engineering Chapter 8 Review & Discussion - Dataset Engineering",
+  "date": "2025-03-29",
+  "category": "ai",
+  "zh": "《AI Engineering》读书会第 8 章：数据集工程。",
+  "en": "AI Engineering book club, chapter 8: dataset engineering.",
+  "titleZh": "AI Engineering 读书会 第 8 章：数据集工程",
+  "series": "ai-engineering-book-club"
+ },
+ {
+  "id": "9V4Kgmd6fxY",
+  "title": "AI Engineering Chapter 7 Review & Discussion - Finetuning",
+  "date": "2025-03-22",
+  "category": "ai",
+  "zh": "《AI Engineering》读书会第 7 章：模型微调。",
+  "en": "AI Engineering book club, chapter 7: finetuning.",
+  "titleZh": "AI Engineering 读书会 第 7 章：模型微调",
+  "series": "ai-engineering-book-club"
+ },
+ {
+  "id": "lHo8XwccMKo",
+  "title": "AI Engineering Chapter 6 Review & Discussion - RAG and Agents",
+  "date": "2025-03-15",
+  "category": "ai",
+  "zh": "《AI Engineering》读书会第 6 章：RAG 与智能体。",
+  "en": "AI Engineering book club, chapter 6: RAG and agents.",
+  "titleZh": "AI Engineering 读书会 第 6 章：RAG 与智能体",
+  "series": "ai-engineering-book-club"
+ },
+ {
+  "id": "U8tC0l06cFQ",
+  "title": "AI Engineering Chapter 5 Review & Discussion - Prompt Engineering",
+  "date": "2025-03-08",
+  "category": "ai",
+  "zh": "《AI Engineering》读书会第 5 章：提示词工程。",
+  "en": "AI Engineering book club, chapter 5: prompt engineering.",
+  "titleZh": "AI Engineering 读书会 第 5 章：提示词工程",
+  "series": "ai-engineering-book-club"
+ },
+ {
+  "id": "JZmzlcgT6KI",
+  "title": "AI Engineering Chapter 4 Review & Discussion - Evaluate AI Systems",
+  "date": "2025-03-01",
+  "category": "ai",
+  "zh": "《AI Engineering》读书会第 4 章：评估 AI 系统。",
+  "en": "AI Engineering book club, chapter 4: evaluating AI systems.",
+  "titleZh": "AI Engineering 读书会 第 4 章：评估 AI 系统",
+  "series": "ai-engineering-book-club"
+ },
+ {
+  "id": "JD1kvd4_NaE",
+  "title": "AI Engineering Chapter 3 Review & Discussion - Evaluation Methodology",
+  "date": "2025-02-22",
+  "category": "ai",
+  "zh": "《AI Engineering》读书会第 3 章：评估方法。",
+  "en": "AI Engineering book club, chapter 3: evaluation methodology.",
+  "titleZh": "AI Engineering 读书会 第 3 章：评估方法",
+  "series": "ai-engineering-book-club"
+ },
+ {
+  "id": "Zt8jEwO63L0",
+  "title": "AI Engineering Book Club Chapter 2 Review & Discussion",
+  "date": "2025-02-16",
+  "category": "ai",
+  "zh": "《AI Engineering》读书会第 2 章：理解基础模型。",
+  "en": "AI Engineering book club, chapter 2: understanding foundation models.",
+  "titleZh": "AI Engineering 读书会 第 2 章",
+  "series": "ai-engineering-book-club"
+ },
+ {
+  "id": "FGtSpDCnhLg",
+  "title": "AI Engineering Book Club Chapter 1 Review & Discussion",
+  "date": "2025-02-09",
+  "category": "ai",
+  "zh": "《AI Engineering》读书会第 1 章：用基础模型构建 AI 应用。",
+  "en": "AI Engineering book club, chapter 1: building AI applications with foundation models.",
+  "titleZh": "AI Engineering 读书会 第 1 章",
+  "series": "ai-engineering-book-club"
+ },
+ {
+  "id": "AuyQx6i1eU8",
+  "title": "Explain API Basics in Plain English",
+  "date": "2024-12-15",
+  "category": "tech",
+  "zh": "用去酒吧点单的比方，讲清楚 API 基础。",
+  "en": "API basics in plain English, using the analogy of going into a bar.",
+  "titleZh": "用大白话讲清楚 API 基础"
+ },
+ {
+  "id": "hrYP1XIB2aI",
+  "title": "Leetcode 344 Reverse String in Python",
+  "date": "2024-04-17",
+  "category": "tech",
+  "zh": "LeetCode 344：用 Python 反转字符串。",
+  "en": "LeetCode 344: reverse a string in Python.",
+  "titleZh": "LeetCode 344：用 Python 反转字符串"
+ },
+ {
+  "id": "Ytl8buqP_oA",
+  "title": "Leetcode 2043 Kth Distinct String in an Array (Python)",
+  "date": "2024-04-17",
+  "category": "tech",
+  "zh": "LeetCode 2043：数组中第 K 个独特字符串（Python）。",
+  "en": "LeetCode 2043: kth distinct string in an array, in Python.",
+  "titleZh": "LeetCode 2053：数组中第 K 个独一无二的字符串（Python）"
+ },
+ {
+  "id": "ZhPMWnI0Mno",
+  "title": "Leetcode 36 Valid Sudoku Python",
+  "date": "2024-04-16",
+  "category": "tech",
+  "zh": "LeetCode 36：有效的数独（Python）。",
+  "en": "LeetCode 36: valid sudoku in Python.",
+  "titleZh": "LeetCode 36：有效的数独（Python）"
+ },
+ {
+  "id": "ruueylAiKRk",
+  "title": "Upskill AI Nov 2023 Update",
+  "date": "2023-11-19",
+  "category": "ai",
+  "zh": "Upskill AI 2023 年 11 月更新：问题、特色功能、使用场景、系统设计和现场演示。",
+  "en": "Upskill AI update, Nov 2023: problem, features, use cases, system design and a live demo.",
+  "titleZh": "Upskill AI 进展更新（2023 年 11 月）"
+ },
+ {
+  "id": "iO6p4ePny7k",
+  "title": "Upskill AI Oct 2023 Update",
+  "date": "2023-10-29",
+  "category": "ai",
+  "zh": "Upskill AI 2023 年 10 月更新：问题、特色功能、使用场景和现场演示。",
+  "en": "Upskill AI update, Oct 2023: problem, features, use cases and a live demo.",
+  "titleZh": "Upskill AI 进展更新（2023 年 10 月）"
+ }
+]
