@@ -66,3 +66,5 @@ API：应用程序编程接口（Application Programming Interface）。
 **OAuth**：像派对上限定区域通行的特制手环，通过 Google、Facebook、Microsoft 等第三方授权。
 
 **API Key**：像通用入场券，不绑定个人、次数不限；是长期有效的静态凭证，需要妥善保管。
+
+副标题引用来源：[Explain API Basics in Plain English](https://dev.to/polymathsomnath/explain-api-in-plain-english-54h)

@@ -18,143 +18,169 @@ translated: true
 
 ### 1\. 可扩展性
 
-可扩展性指系统能在不牺牲性能的前提下应对不断增长的数据量和负载。Google Cloud 提供了多种服务和策略来实现横向与纵向扩展。
+可扩展性是数据系统设计的关键，让系统能应对不断增长的数据量和工作负载而不牺牲性能。Google Cloud 提供多种服务和策略来实现横向和纵向扩展。
 
-**横向扩展**：把负载分散到多个实例。
+**横向扩展**：把工作负载分布到多个实例，处理大规模任务。
 
-- **Google Kubernetes Engine (GKE)**：管理容器化应用，按 CPU 或内存自动横向扩缩；配合蓝绿部署和金丝雀发布。
-- **Cloud Load Balancing**：把流量分发到多个 Compute Engine 实例，按需选择全局或区域负载均衡。
-- **Pub/Sub**：实时消息与组件解耦，让数据接入和处理服务可以横向扩展。
+- **Google Kubernetes Engine (GKE)**：用 GKE 管理可按 CPU 或内存用量自动横向扩展的容器化应用。采用蓝绿部署、金丝雀发布等部署策略保证平滑扩展。
+- **Cloud Load Balancing**：把进来的网络流量分发到多个 Compute Engine 实例，保证高可用和可靠。按应用需要使用全球或区域负载均衡器。
+- **Pub/Sub**：用 Pub/Sub 做实时消息传递、解耦系统组件，让数据接入和处理服务可以横向扩展。
 
-**纵向扩展**：增加单个实例的资源。
+**纵向扩展**：增加单个实例的资源（CPU、内存等）以承受更高负载。
 
-- **自定义机型**：让配置精确匹配负载需求，并根据性能指标调整。
-- **内存优化型实例**：用于内存数据库、数据分析等内存密集场景。
+- **Compute Engine 自定义机器类型**：配置自定义机型，精确匹配工作负载的资源需求。根据性能指标动态调整机型和规格。
+- **内存优化实例**：对需要大内存的负载（如内存数据库、数据分析应用）使用内存优化实例。
 
-**Serverless**：按需自动扩缩，无需管理底层设施。
+**无服务器选项**：按需求自动伸缩资源，无需管理底层基础设施。
 
-- **Cloud Functions**：事件驱动、无状态应用。
-- **Cloud Run**：按请求量自动扩缩的容器服务，适合微服务和 API。
+- **Cloud Functions**：用于事件驱动的无状态应用，按进来的事件数量自动伸缩。
+- **Cloud Run**：部署容器化应用，按请求量自动伸缩，很适合微服务和 API 端点。
 
 ### 2\. 可靠性与可用性
 
-即使发生故障或需求激增，系统仍应可用。
+可靠性和可用性确保数据系统在故障或需求激增时依然有韧性、可访问。
 
-**冗余**：跨区域数据冗余。
+**冗余**：跨多个区域做数据冗余，保证高可用。
 
-- **Cloud Spanner**：全球分布、强一致的 SQL 数据库，支持自动复制和多区域。
-- **Cloud Bigtable**：低延迟、高吞吐的 NoSQL 数据库，内置跨区域复制。
+- **Cloud Spanner**：全球分布、强一致的 SQL 数据库，提供自动复制和多区域支持。
+- **Cloud Bigtable**：面向低延迟、高吞吐负载的 NoSQL 数据库，内置跨区域复制以实现容错。
 
-**容灾**
+**灾难恢复**：保证故障时的数据保护和恢复。
 
-- **自动备份**：为 Cloud SQL 等配置自动备份，支持时间点恢复。
-- **Cloud Storage**：用版本控制和生命周期管理保留多版本并自动归档。
+- **自动备份**：为 Cloud SQL 等数据库配置自动备份，支持时间点恢复，尽量减少数据丢失。
+- **Cloud Storage**：启用版本控制和生命周期管理，保留对象的多个版本并自动归档数据。
 
-**监控与告警**
+**监控与告警**：持续监控系统健康和性能。
 
-- **Cloud Monitoring**：收集指标、日志和链路，建看板和告警。
-- **Cloud Logging**：汇总分析日志，快速排障。
+- **Cloud Monitoring**：收集应用和基础设施的指标、日志和链路追踪。搭建看板和告警，主动发现并解决问题。
+- **Cloud Logging**：汇总分析所有服务的日志，便于快速排障和响应事故。
 
 ### 3\. 安全
 
-**数据加密**：静态与传输中都要加密。
+安全对保护敏感数据、确保合规至关重要。
 
-- **Cloud KMS**：管理密钥，加密静态敏感数据。
-- **SSL/TLS**：在负载均衡和实例上配置传输加密。
+**数据加密**：对静态和传输中的数据加密，防止未授权访问。
 
-**身份与访问管理**
+- **Cloud KMS**：用密钥管理服务管理加密密钥，加密静态敏感数据。
+- **SSL/TLS 加密**：通过 Cloud Load Balancing 和 Compute Engine 实例配置 SSL/TLS，加密传输中的数据。
 
-- **Cloud IAM**：定义角色和权限，遵循最小权限原则。
-- **OAuth 2.0**：保护 API 和服务。
+**身份与访问管理**：实施细粒度访问控制。
 
-**安全审计**
+- **Cloud IAM**：为资源定义角色和权限。贯彻最小权限原则，限制对敏感数据和资源的访问。
+- **OAuth 2.0**：用 OAuth 2.0 做授权和认证，保护 API 和服务。
 
-- **Security Command Center**：评估安全态势、识别威胁、确保合规。
+**安全审计**：定期做安全审计，找出漏洞。
+
+- **Security Command Center**：评估安全态势、识别威胁，确保符合安全最佳实践。
 
 ### 4\. 成本效率
 
-**资源优化**
+优化成本是维持可持续、可扩展数据系统的关键。
 
-- **Pricing Calculator**：估算成本、规划预算。
-- **Recommender**：获取资源优化和降本建议。
+**优化资源分配**：用工具预测成本、优化资源使用。
 
-**Spot / 抢占式实例**
+- **Pricing Calculator**：用 Google Cloud 价格计算器估算成本、规划基础设施预算。
+- **Recommender**：利用 Recommender 获取优化资源用量、降低成本的洞察和建议。
 
-- 非关键、可容错的短任务使用抢占式 VM，计算成本最多可省 80%。
-- 做好中断处理和检查点。
+**Spot 和抢占式实例**：对非关键负载使用更便宜的算力以降低成本。
 
-**账单与预算**
+- **抢占式虚拟机**：用于容错、短时的负载，算力成本最多可省 80%。
+- **作业中断处理**：在数据处理作业中实现中断处理和检查点，有效应对抢占。
 
-- **账单告警**：费用异常增长时通知。
-- **用 BigQuery 分析账单**：发现节省机会。
+**账单与预算管理**：监控和控制支出。
+
+- **账单告警**：设置告警，在成本意外上涨时通知你。
+- **BigQuery 账单分析**：用 BigQuery 分析账单数据，找出省钱机会、优化资源分配。
 
 ### 5\. 数据管道与管理
 
-**ETL 管道**
+高效的数据集成和管理，对保证数据一致性和可访问性至关重要。
 
-- **Dataflow**：流批处理，用 Apache Beam SDK 定义复杂转换和聚合。
+**ETL 管道**：为数据接入、转换和加载设计稳健的 ETL 流程。
 
-**用 Cloud Composer 编排**：它是基于 Apache Airflow 的全托管工作流编排服务。
+- **Dataflow**：用于流处理和批处理，支持实时和定时数据处理管道。用 Apache Beam SDK 定义复杂的转换和聚合。
 
-- **环境配置**：选择合适机型、环境变量，用 requirements.txt 管理依赖。
-- **DAG 设计**：用有向无环图定义流程，借助丰富的 operator（BigQueryOperator、DataflowTemplateOperator 等）对接各服务。
-- **任务依赖**：用调度和依赖管理功能，用 sensor 等待条件满足。
-- **错误处理与重试**：避免瞬时问题导致整个流程失败。
-- **监控告警**：追踪任务执行和失败，并接入 Cloud Monitoring。
+**用 Cloud Composer 做数据编排**：Cloud Composer 是基于 Apache Airflow 的全托管工作流编排服务，可以创建、调度和监控跨多个服务和环境的复杂工作流。以下是使用它的一些技术细节和最佳实践：
 
-**数据湖与数仓**
+- **环境配置**：按具体需求配置 Cloud Composer 环境，包括选择合适的机型、配置环境变量、通过 requirements.txt 管理 Python 依赖。
+- **DAG 设计**：设计有向无环图（DAG）来定义工作流。用 Airflow 丰富的 operator 与 Google Cloud 服务交互（如 BigQueryOperator、DataflowTemplateOperator、GCSBucketOperator）。
+- **任务依赖**：用 Airflow 的调度和依赖管理功能管理任务依赖。用 sensor 等待特定条件或事件后再执行下游任务。
+- **错误处理与重试**：在 DAG 中实现稳健的错误处理和重试，避免瞬时问题导致工作流失败。利用 Airflow 内置重试机制和自定义错误处理逻辑。
+- **监控与告警**：为工作流设置监控告警。用 Airflow 的日志和监控功能跟踪任务执行、性能和失败。接入 Cloud Monitoring 做高级告警和可视化。
 
-- **Cloud Storage**：低成本数据湖，存原始和非结构化数据。
-- **BigQuery**：全托管数仓；用联邦查询直接分析 Cloud Storage、Bigtable 等处的数据。
+**数据湖与数据仓库**：实现可扩展的数据存储方案。
 
-**元数据管理**
+- **Cloud Storage**：作为经济高效的数据湖，存放原始和非结构化数据。
+- **BigQuery**：全托管数据仓库，支持对大数据集做 SQL 分析。用联邦查询分析 Cloud Storage、Bigtable 等来源的数据而无需搬移。
 
-- **Data Catalog**：发现、管理和治理元数据，提升质量与一致性。
+**元数据管理**：保证数据治理和质量。
+
+- **Data Catalog**：发现、管理和治理各数据资产的元数据，提升数据质量和一致性。
 
 ### 6\. 实时处理
 
-**流处理**
+对需要即时洞察和行动的应用，实时处理能力必不可少。
 
-- **Pub/Sub**：可靠的实时消息和事件接入，解耦生产者与消费者。
-- **Dataflow**：与 Pub/Sub 结合做窗口和聚合计算。
+**流处理**：实现实时数据处理流程。
 
-**分析与洞察**
+- **Pub/Sub**：用于可靠的实时消息和事件接入，解耦数据生产者和消费者。
+- **Dataflow**：Pub/Sub 配合 Dataflow 做实时处理，用窗口和聚合函数从流数据中提取洞察。
 
-- **BigQuery ML**：直接在 BigQuery 里训练和部署模型。
-- **Data Studio**：做交互式看板。
+**分析与洞察**：从数据中得出可执行的洞察。
 
-### 公司案例
+- **BigQuery ML**：直接在 BigQuery 内构建和部署机器学习模型，做高级分析和预测建模。
+- **Data Studio**：创建交互式看板和可视化，以易懂的形式呈现洞察。
+
+### 企业应用案例
 
 #### Wayfair：增强数据分析与客户体验
 
-线上家居零售商 Wayfair 用 Google Cloud 提升分析能力和客户体验。
+领先的在线家居零售商 **Wayfair** 利用 Google Cloud 增强数据分析能力、改善客户体验。
 
-- **数据整合**：把网站分析、客户互动、供应链等数据汇入 Cloud Storage 数据湖。
-- **数据处理**：用 Dataflow 实时处理转换。
-- **BigQuery 分析**：在 PB 级数据上分析客户行为、销售趋势和库存，快速做数据驱动决策。
-- **BigQuery ML**：直接建模优化推荐和个性化，无需在系统间搬数据。
+- **数据集成**：Wayfair 把网站分析、客户互动、供应链系统等各来源的数据汇入 Google Cloud Storage 上的集中数据湖。
+- **数据处理**：用 Dataflow 实时处理和转换数据，保证分析和报表所用数据及时准确。
+- **用 BigQuery 做分析**：Wayfair 用 BigQuery 做大规模数据分析，快速洞察客户行为、销售趋势和库存管理。能在 PB 级数据上跑复杂查询，使其可以快速做数据驱动决策。
+- **用 BigQuery ML 做机器学习**：Wayfair 直接在 BigQuery 内构建和部署模型，增强商品推荐、个性化客户体验。数据科学家无需在系统间搬数据即可快速迭代和部署。
 
-技术收益：高效可扩展的处理与存储；实时洞察；个性化推荐提升体验。
+技术收益：
+
+- 可扩展、高效的数据处理和存储。
+- 对客户行为和运营表现的实时洞察。
+- 通过个性化推荐提升客户体验。
 
 #### Walmart：供应链优化与实时分析
 
-- **数据接入**：POS、供应商数据库、物流平台的数据汇入 Cloud Storage。
-- **Dataflow 流处理**：实时处理销售和库存更新，即时响应、优化供应链。
-- **BigQuery 数仓**：分析销售规律、预测需求、优化库存。
-- **Cloud Composer 编排**：管理复杂的 ETL 流程，保证数据一致性。
+全球最大零售商之一 **Walmart** 利用 Google Cloud 优化供应链、增强实时分析能力。
 
-技术收益：实时分析提升供应链效率；可扩展的数仓；自动编排与监控简化流程。
+- **数据接入与集成**：Walmart 把销售点系统、供应商数据库、物流平台等来源的数据接入 Cloud Storage 集中管理。
+- **用 Dataflow 做流处理**：实时处理销售交易、库存更新等流数据。这让 Walmart 能即时监控和应对变化，优化供应链运营。
+- **用 BigQuery 做数据仓库**：以 BigQuery 为数仓，高效查询大数据集。其处理海量数据和复杂分析查询的能力，帮助 Walmart 分析销售模式、预测需求、优化库存。
+- **用 Cloud Composer 做流程编排**：编排 ETL 流程，保证数据顺畅地集成、转换并加载到 BigQuery，高效管理复杂数据工作流、维持各系统数据一致。
 
-#### The Home Depot：实时分析
+技术收益：
 
-- **数据接入**：交易系统、客户互动、IoT 设备数据写入 BigQuery。
-- **实时处理**：用 Dataflow 处理流数据。
-- **分析洞察**：在 TB 级数据上查询客户行为、销售趋势和库存。
+- 通过实时数据处理和分析提升供应链效率。
+- 支撑大规模分析的可扩展数据仓库。
+- 以自动化编排和监控简化数据工作流。
 
-技术收益：高效的数据分析；实时决策；更简单的数据整合与管理。
+#### The Home Depot 的实时分析
+
+The Home Depot 利用 BigQuery 做实时分析，改善客户体验、优化运营。
+
+- **数据接入**：把交易系统、客户互动、物联网设备等来源的数据接入 BigQuery。
+- **实时处理**：用 Dataflow 处理流数据并载入 BigQuery 做实时分析。
+- **分析与洞察**：在 TB 级数据上执行复杂查询，洞察客户行为、销售趋势和库存管理。
+
+技术收益：
+
+- 可扩展、高效的数据分析。
+- 实时洞察与决策能力。
+- 更简单的数据集成和管理。
 
 ### 参考资料
 
-- [Google Cloud 客户案例](https://cloud.google.com/customers)
-- [Google Cloud Architecture Framework: System design](https://cloud.google.com/architecture/framework/system-design)
-- [Cloud Data Engineer Professional Certificate](https://www.coursera.org/professional-certificates/gcp-data-engineering)
+[**Google Cloud customer stories and case studies**](https://cloud.google.com/customers?hl=en&sr=In4IAxI1EhdBSSBhbmQgTWFjaGluZSBMZWFybmluZxoaUFJPRFVDVF9DQVRFR09SWV9BSV9BTkRfTUwSMRIORGF0YSBBbmFseXRpY3MaH1BST0RVQ1RfQ0FURUdPUllfREFUQV9BTkFMWVRJQ1MaEFByb2R1Y3QgQ2F0ZWdvcnkiNwgEEisSDVUuUy4gJiBDYW5hZGEaGlJFR0lPTl9HUk9VUF9VU19BTkRfQ0FOQURBGgZSZWdpb24iJQgBEiEaH0NPUlBVU19UWVBFX0NVU1RPTUVSX0NBU0VfU1RVRFkoDDoIGgQKAmVuKAE)
+
+[Google Cloud Architecture Framework: System design](https://cloud.google.com/architecture/framework/system-design)
+
+[Preparing for Google Cloud Certification: Cloud Data Engineer Professional Certificate](https://www.coursera.org/professional-certificates/gcp-data-engineering)

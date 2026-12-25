@@ -84,3 +84,5 @@ delegated by third parties such as Google, Facebook, Microsoft
 general admission ticket, not tied with individual, unlimited entries
 
 static and long-lived; to be stored securely
+
+Source quoted in the subtitle: [Explain API Basics in Plain English](https://dev.to/polymathsomnath/explain-api-in-plain-english-54h)
