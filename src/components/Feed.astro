@@ -7,7 +7,7 @@ const t = ui[lang];
 ---
 <ul class="feed">
   {items.map((i) => (
-    <li data-cat={i.category} data-url={i.url}>
+    <li data-type={i.type} data-cat={i.category} data-url={i.url}>
       <a href={i.url} target={i.type === 'project' ? '_blank' : undefined}>
         <div>
           <div class="meta">

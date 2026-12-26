@@ -12,48 +12,72 @@ const cats = Object.entries(t.cats).filter(([k]) => items.some((i) => i.category
 <Base lang={lang} title={t.content}>
   <h1>{t.content}</h1>
   <input id="q" class="searchbox" type="search" placeholder={t.searchHint} aria-label={t.search} autocomplete="off" />
-  <div class="chips">
-    <button class="on" data-f="">{t.allCats} {items.length}</button>
-    {cats.map(([k, v]) => <button data-f={k}>{v} {items.filter((i) => i.category === k).length}</button>)}
+  <div class="chips types" role="group" aria-label={t.byType}>
+    <button class="on" data-type="">{t.allCats} <span>{items.length}</span></button>
+    {Object.entries(t.types).map(([k, v]) => <button data-type={k}>{v} <span>{items.filter((i) => i.type === k).length}</span></button>)}
+  </div>
+  <div class="chips" role="group" aria-label={t.byTopic}>
+    <button class="on" data-f="">{t.allTopics} <span>{items.length}</span></button>
+    {cats.map(([k, v]) => <button data-f={k}>{v} <span>{items.filter((i) => i.category === k).length}</span></button>)}
   </div>
   <p id="status" class="sub" aria-live="polite" data-search={`${prefix(lang)}/search.json`} data-found={t.found} data-none={t.noResult} data-error={t.searchError}></p>
   <Feed items={items} lang={lang} />
 </Base>
 <script>
   import { search, type Doc } from '../../search';
-  const chips = document.querySelectorAll<HTMLButtonElement>('.chips button');
+  const chips = document.querySelectorAll<HTMLButtonElement>('.chips button[data-f]');
+  const typeChips = document.querySelectorAll<HTMLButtonElement>('.chips button[data-type]');
   const input = document.querySelector<HTMLInputElement>('#q')!;
   const status = document.querySelector<HTMLElement>('#status')!;
   const list = document.querySelector<HTMLElement>('.feed')!;
   const rows = [...list.querySelectorAll<HTMLElement>('li')]; // 原始顺序：按时间
   let docs: Doc[] = [];
   let cat = '';
+  let type = '';
 
-  // 搜索词和主题筛选同时生效；有搜索词时按相关度排序
+  // 搜索词、类型和主题筛选同时生效；有搜索词时按相关度排序
   function show() {
     const q = input.value.trim();
     const ready = q && docs.length;
     const rank = new Map(ready ? search(docs, q).map((r, i) => [r.doc.url, i]) : []);
     const ordered = ready ? [...rows].sort((a, b) => (rank.get(a.dataset.url!) ?? 1e9) - (rank.get(b.dataset.url!) ?? 1e9)) : rows;
+    const match = (li: HTMLElement, ty: string, c: string) => (!ty || li.dataset.type === ty) && (!c || li.dataset.cat === c) && (!ready || rank.has(li.dataset.url!));
     let n = 0;
     for (const li of ordered) {
-      li.hidden = (!!cat && li.dataset.cat !== cat) || (!!ready && !rank.has(li.dataset.url!));
+      li.hidden = !match(li, type, cat);
       if (!li.hidden) n++;
       list.append(li);
     }
-    chips.forEach((c) => c.classList.toggle('on', c.dataset.f === cat));
+    // 每个按钮上的数字 = 点它之后能看到的条数（考虑另一组筛选和搜索词）
+    const count = (c: HTMLButtonElement, num: number) => { c.querySelector('span')!.textContent = String(num); };
+    typeChips.forEach((c) => {
+      const num = rows.filter((li) => match(li, c.dataset.type!, cat)).length;
+      count(c, num);
+      c.classList.toggle('on', c.dataset.type === type);
+      c.disabled = !num && c.dataset.type !== type;
+    });
+    chips.forEach((c) => {
+      const num = rows.filter((li) => match(li, type, c.dataset.f!)).length;
+      count(c, num);
+      c.classList.toggle('on', c.dataset.f === cat);
+      c.hidden = !num && !!c.dataset.f && c.dataset.f !== cat;
+    });
     status.textContent = ready ? (n ? status.dataset.found!.replace('{n}', String(n)) : status.dataset.none!) : '';
-    const url = (q ? `?q=${encodeURIComponent(q)}` : location.pathname) + (cat ? `#${cat}` : '');
+    const url = (q ? `?q=${encodeURIComponent(q)}` : location.pathname) + (type || cat ? `#${[type, cat].filter(Boolean).join(',')}` : '');
     history.replaceState(null, '', url);
     const other = document.querySelector<HTMLAnchorElement>('a.lang')!;
     other.href = other.pathname + location.search + location.hash; // 切换语言时保留搜索和筛选
   }
 
   chips.forEach((c) => c.addEventListener('click', () => { cat = c.dataset.f!; show(); }));
+  typeChips.forEach((c) => c.addEventListener('click', () => { type = c.dataset.type!; show(); }));
   // 重新输入搜索词时回到“全部”，避免之前选的分类把结果挡住
-  input.addEventListener('input', () => { cat = ''; show(); });
-  const initial = location.hash.slice(1);
-  if ([...chips].some((c) => c.dataset.f === initial)) cat = initial;
+  input.addEventListener('input', () => { cat = ''; type = ''; show(); });
+  // 地址里的 #video、#ai 或 #video,ai
+  for (const part of location.hash.slice(1).split(',')) {
+    if ([...chips].some((c) => c.dataset.f === part)) cat = part;
+    if ([...typeChips].some((c) => c.dataset.type === part)) type = part;
+  }
   input.value = new URLSearchParams(location.search).get('q') ?? '';
   show();
   fetch(status.dataset.search!)
