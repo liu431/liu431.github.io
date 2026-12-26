@@ -27,7 +27,7 @@ export const projects = [
 export const talks = [
   { when: "2024", en: ["Georgia Tech OMSCS Conference, Atlanta", "Talk on prototyping, building and growing a Gen AI side project."], zh: ["佐治亚理工 OMSCS 大会（亚特兰大）", "分享一个生成式 AI 副业项目从原型到增长的经验。"] },
   { when: "2024", en: ["UChicago MACSS Career Symposium, Chicago", "Panelist on tech skills, job search and career development."], zh: ["芝加哥大学 MACSS 职业研讨会（芝加哥）", "圆桌嘉宾：技术能力、求职和职业发展。"] },
-  { when: "2021", en: ["REMI Model Users' Conference, St. Pete Beach", "Presented new software and model development to regional policy makers and analysts."], zh: ["REMI 经济模型用户大会（St. Pete Beach）", "向地方政策制定者和分析师介绍软件与模型的新进展。"] },
+  { when: "2021", en: ["REMI Model Users' Conference, Tampa", "Presented new software and model development to regional policy makers and analysts."], zh: ["REMI 经济模型用户大会（坦帕）", "向地方政策制定者和分析师介绍软件与模型的新进展。"] },
   { when: "2020", en: ["Teaching assistant, University of Chicago", "Helped 40 students learn machine learning methods in Computational Modeling, with lab sessions in R and Python."], zh: ["芝加哥大学课程助教", "在 Computational Modeling 课上帮 40 名学生学机器学习方法，带 R 和 Python 实验课。"] },
 ];
 
