@@ -21,10 +21,10 @@
 ## 其他内容
 | 内容 | 文件 |
 |---|---|
-| 项目、经历、社交链接、小应用列表 | `src/data/site.ts` |
+| 项目、经历、社交链接、应用列表 | `src/data/site.ts` |
 | 视频 | `src/data/videos.json`：填 `id`、`title`（不用带日期）、`date`、`category`；缩略图放 `public/images/videos/<id>.jpg`。`zh`/`en` 写简介；传了 B 站就加 `bilibili`（BV 号），可选 `titleZh` |
 | 界面文案与首页介绍 | `src/i18n.ts` |
-| 小应用 | 在 `src/data/site.ts` 的 `apps` 里加一条；纯前端应用放 `public/apps/<slug>/index.html` |
+| 应用 | 在 `src/data/site.ts` 的 `apps` 里加一条；纯前端应用放 `public/apps/<slug>/index.html` |
 
 ## 部署
 网站在 https://liu431.github.io 。推送到 `master` 后，GitHub Actions（`.github/workflows/deploy.yml`）自动构建并发布，几分钟后生效：

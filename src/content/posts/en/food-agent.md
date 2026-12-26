@@ -1,13 +1,13 @@
 ---
-title: "Using AI to cook healthy, good-looking meals"
-description: "I love cooking, and I built an AI that scores it."
+title: "My personal AI agent for better nutrition"
+description: "It tracks my meals from photos and helps me manage and improve my nutrition."
 keywords: ["food", "饮食", "nutrition", "营养", "cooking", "厨艺", "health", "健康", "agent", "智能体", "local LLM", "本地大模型", "Ollama"]
 date: 2026-12-25
 category: health
 cover: /images/posts/dish-1.jpg
 ---
 
-I love cooking. To know whether I eat well and whether I am getting better at it, I built an AI: I take a phone photo, it logs the nutrition and scores the dish.
+I love cooking. To manage and improve my nutrition, I built a personal AI agent: I take a phone photo, it logs the nutrition, tells me what to fix and scores the dish.
 
 <div class="keywords"><span class="tag">Open-source Qwen</span><span class="tag">Runs locally</span><span class="tag">Zero API cost</span><span class="tag">Fully automatic</span><span class="tag">Synced with training</span></div>
 

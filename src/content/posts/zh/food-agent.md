@@ -1,13 +1,13 @@
 ---
-title: "用 AI 帮我做健康漂亮饭"
-description: "喜欢自己做饭，也给自己写了个会打分的 AI。"
+title: "我的个人 AI 营养管家"
+description: "拍照记录三餐，帮我管理和改善营养。"
 keywords: ["food", "饮食", "nutrition", "营养", "cooking", "厨艺", "health", "健康", "agent", "智能体", "local LLM", "本地大模型", "Ollama"]
 date: 2026-12-25
 category: health
 cover: /images/posts/dish-1.jpg
 ---
 
-我喜欢自己做饭。为了知道吃得对不对、手艺有没有长进，我写了个 AI：手机拍张照，它来记营养、打分。
+我喜欢自己做饭。为了管好、改善自己的营养，我做了个私人 AI 智能体：手机拍张照，它记营养、指出该改什么，再给菜打分。
 
 <div class="keywords"><span class="tag">开源模型 Qwen</span><span class="tag">本地运行</span><span class="tag">零 API 费用</span><span class="tag">拍照全自动</span><span class="tag">结合健身数据</span></div>
 

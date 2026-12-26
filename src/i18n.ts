@@ -35,7 +35,7 @@ export const ui = {
   },
   zh: {
     name: '刘力 Li Liu', other: 'English',
-    home: '首页', content: '内容', article: '文章', video: '视频', project: '项目', apps: '小应用', about: '关于我',
+    home: '首页', content: '内容', article: '文章', video: '视频', project: '项目', apps: '应用', about: '关于我',
     hello: '你好，我是 Li。',
     tagline: "AI 应用开发 · AI 提效 · 健康生活",
     intro: "纽约高级软件工程师，把大模型和智能体做进真实产品。工作之外，做饭、健身，也写文章、做视频。",

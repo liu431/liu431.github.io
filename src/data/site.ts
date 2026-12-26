@@ -7,10 +7,10 @@ export const links = [
   ['Email', 'mailto:liliu.data@gmail.com'],
 ];
 
-// 小应用列表。url 指向介绍文章或应用本身；
+// 应用列表。url 指向介绍文章或应用本身；
 // 纯前端应用把静态文件放进 public/apps/<slug>/index.html，url 写 /apps/<slug>/
 export const apps = [
-  { url: (lang: string) => `${prefix(lang)}/blog/food-agent/`, en: ['Healthy, good-looking meals', 'AI checks the nutrition in my food photos and scores my cooking.'], zh: ['健康漂亮饭', 'AI 帮我看饭菜营养，给厨艺打分。'] },
+  { url: (lang: string) => `${prefix(lang)}/blog/food-agent/`, en: ['Personal AI Nutrition Agent', 'Tracks my meals from photos and helps me manage and improve my nutrition.'], zh: ['个人 AI 营养管家', '拍照记录三餐，帮我管理和改善营养。'] },
 ];
 
 export const projects = [
