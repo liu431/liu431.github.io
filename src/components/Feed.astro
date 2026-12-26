@@ -21,7 +21,6 @@ const t = ui[lang];
         </div>
         {i.image && <img src={i.image} alt="" loading="lazy" />}
       </a>
-      {i.links && <div class="links">{i.links.map((l) => <a href={l.url} target="_blank">{l.label}</a>)}</div>}
     </li>
   ))}
 </ul>
