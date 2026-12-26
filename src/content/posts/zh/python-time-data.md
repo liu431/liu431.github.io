@@ -10,7 +10,7 @@ cover: /images/posts/python-time-data-1.jpg
 translated: true
 ---
 
-时间数据无处不在。好在 Python 有不少强大的包，可以帮我们处理时间数据、从中提取有用信息。
+时间数据到处都是，好在 Python 处理它的库很顺手。
 
 > *“时间是神秘的东西。它很强大，一旦被干预，就很危险。”——阿不思·邓布利多*
 
@@ -20,7 +20,7 @@ translated: true
 
 `date` 包
 
-`date` 类的 `fromisoformat()` **方法**用来把一个字符串参数（ISO 格式）转换成 `date` 对象。它接收字符串，转成 ISO 日历的 `date` 实例。标准的 ISO 日期时间格式是 `YYYY-MM-DD HH:MM:SS`。
+`date.fromisoformat()` 把 ISO 格式的字符串直接转成 `date` 对象。ISO 日期时间的标准写法是 `YYYY-MM-DD HH:MM:SS`。
 
 ```python
 # Number of Days Between Two Dates

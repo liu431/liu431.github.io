@@ -28,31 +28,31 @@ translated: true
 
 #### 问题 1：用户有多活跃？
 
-约 80% 的用户只提过或回答过一个问题。
+约 80% 的用户只提过或答过一个问题。
 
 <img src="/images/posts/old/stackoverflow-active.png" alt="" loading="lazy" />
 
 #### 问题 2：每年最热门的问题是什么？
 
-问题的类型也在变化。早些年，回答数很多的开放式问题很常见，也被接受；近几年的问题更具体，大多是为了解决报错。
+问题类型也在变。早年高回答量的开放式问题很常见、也被接纳；近几年问题越来越具体，多数是来解决报错的。
 
 <img src="/images/posts/old/stackoverflow-top.png" alt="" loading="lazy" />
 
 #### 问题 3：回答最多的用户来自哪里？
 
-从部分数据看，最活跃的回答者多来自美国。其他国家的用户数太少，在地图上几乎看不出来。
+从抽样数据看，最活跃的回答者大多在美国，其他国家人数太少，地图上几乎看不出来。
 
 <img src="/images/posts/old/stackoverflow-spatial.png" alt="" loading="lazy" />
 
 #### 问题 4：最常用的标签有哪些？
 
-下图是排名前 6 的语言，JavaScript 是被标记最多的语言。
+下图是前 6 名的语言，JavaScript 的标签量最高。
 
 <img src="/images/posts/old/stackoverflow-tags.png" alt="" loading="lazy" />
 
 #### 问题 5：标签之间如何关联？
 
-下图是程序输出的标签网络。可以看到，热门语言构成了网络的中心节点。
+下图是跑出来的标签网络，热门语言处在中心节点。
 
 <img src="/images/posts/old/stackoverflow-networks.png" alt="" loading="lazy" />
 
@@ -60,7 +60,7 @@ translated: true
 
 <img src="/images/posts/old/stackoverflow-chart.png" alt="" loading="lazy" />
 
-Python 的热度（浏览量和问题数）在过去 10 年稳步上升，但情感得分逐月波动，2010 年以来呈下降趋势。
+过去 10 年 Python 的热度（浏览量和提问数）稳步上升，情感得分则逐月波动，2010 年以来总体走低。
 
 分析用到的其他语言：
 
@@ -141,12 +141,12 @@ Python 的热度（浏览量和问题数）在过去 10 年稳步上升，但情
  'ios', 'css', 'mysql', 'sql', 'asp.net', 'ruby-on-rails'
 ```
 
-为了直观看出相关关系，我们把相关系数画成了坐标平面上的散点图。图中显示语言之间可能存在聚类：Python、Java、C、JavaScript（通用语言）的负相关相对更大，在第三象限彼此靠近；相比之下，Unix、Git、Dataproc（系统工具）的相关值不显著，位于原点附近。
+我们把相关系数画成散点图，语言之间似乎有聚类：Python、Java、C、JavaScript（通用语言）负相关更明显，在第三象限扎堆；Unix、Git、Dataproc（系统工具）相关性不显著，落在原点附近。
 
 <img src="/images/posts/old/stackoverflow-plots.png" alt="" loading="lazy" />
 
 ### 结论
 
-初步结果显示，在 Stack Overflow 上，一门编程语言的情感得分和热度很可能呈负相关。我们还发现，所选 10 种语言的情感和热度在过去十年变化很大，说明这些语言的用户社区在不断变化。
+初步结果显示，在 Stack Overflow 上，语言越热门，情感得分很可能越低。所选 10 种语言的情感和热度十年间变化都很大，说明社区一直在变。
 
-相对冷门语言的用户背景和兴趣可能更接近，所以更有动力耐心回答问题、营造友好的社区；而当一门语言成熟后，有经验的用户可能觉得很多新问题幼稚、简单，因为别处已经有大量资源。
+一个可能的解释：冷门语言的用户背景和兴趣更接近，更愿意耐心回答、维护社区气氛；语言成熟以后资料到处都是，老手难免觉得很多新问题太基础。

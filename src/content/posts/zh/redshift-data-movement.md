@@ -14,22 +14,22 @@ translated: true
 
 *Photo by [Mika Baumeister](https://unsplash.com/@mbaumi?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)*
 
-Amazon Redshift 是第一个流行起来的云数据仓库，在 AWS 生态里设计数据方案时是个关键组件。这篇文章总结了 Redshift 的产品特点、把数据导入 Redshift 的各种方式，以及访问其中数据的常见方法。
+Amazon Redshift 是最早流行起来的云数仓，在 AWS 上做数据方案绕不开它。这篇总结它的特点，以及数据怎么进、怎么出。
 
 ### 特点
 
 - 基于 PostgreSQL；**OLAP（在线分析处理）**
 - **列式存储**的大规模并行处理数据仓库
-- 大幅降低整体磁盘 I/O 和需要从磁盘读取的数据量
-- 把工作负载分布到不同节点
-- 组成部分
-- a) 一个协调（leader）节点，负责查询规划和结果汇总
-- b) 多个工作（compute）节点执行查询，并把结果发给 leader
-- 数据存放在以 S3 为底层的 Redshift 托管存储中，并以压缩的列式格式缓存在计算节点本地的 SSD 上
-- 表数据被划分为数据切片，以逻辑块链的形式存储
+- 磁盘 I/O 和读盘数据量都大幅减少
+- 负载分摊到多个节点
+- 架构
+- a) 一个 leader 节点，负责生成查询计划、汇总结果
+- b) 多个 compute 节点执行查询，结果交回 leader
+- 数据落在基于 S3 的 Redshift 托管存储里，热数据以压缩列存格式缓存在计算节点的本地 SSD
+- 表数据按 slice 切分，以逻辑块链的方式存放
 - 结构：`Cluster -> Database → Schema → Tables → Data partition`
-- 针对批量加载和聚合读取做了优化
-- 托管的备份与恢复
+- 适合批量写入和聚合查询
+- 备份恢复由服务托管
 - 安全：VPC、访问集群用 IAM、加密用 KMS
 - 用 CloudWatch 监控
 
@@ -38,7 +38,7 @@ Amazon Redshift 是第一个流行起来的云数据仓库，在 AWS 生态里�
 用 COPY 命令从 S3 导入
 
 - Airflow 的 `S3ToRedshiftOperator` 会生成把 S3 对象复制到 Redshift 表的命令
-- 增强型 VPC 路由：强制集群和数据源之间的所有 COPY、UNLOAD 流量走 VPC
+- Enhanced VPC Routing：让集群和数据源之间的 COPY、UNLOAD 流量全部走 VPC
 
 ```sql
 copy customer
@@ -56,27 +56,27 @@ AWS Database Migration Service
 
 Upsert（更新 + 插入）
 
-- Redshift 不支持用单条 *merge* 语句（更新或插入，也叫 *upsert*）从一个数据源插入和更新数据。
-- 做法是先把数据加载到暂存表，再用暂存表关联目标表，执行一条 UPDATE 和一条 INSERT。
-- `upsert` 在要插入的行已存在时改为更新，这样 Redshift 表里就不会再有重复记录。
+- Redshift 不支持用一条 *merge* 语句（即 *upsert*）完成插入和更新。
+- 常规做法：先载入暂存表，再和目标表 join，分别执行 UPDATE 和 INSERT。
+- `upsert` 的效果是行已存在就更新，避免表里出现重复记录。
 
 联邦查询（Federation）
 
-- 可以直接查询 Amazon RDS 里的数据，不需要复制和同步
-- 查询速度比物化表稍慢
+- 直接查 Amazon RDS 里的数据，不用复制、不用同步
+- 比查物化表慢一些
 
 Spectrum
 
-- 可以直接查询 S3 里的平面文件、JSON、Parquet、Avro 等
-- S3 存储更便宜，能节省 Redshift 空间；常用于数据湖
-- 存储没有做优化，查询稍慢
+- 直接查 S3 上的文本、JSON、Parquet、Avro 等文件
+- S3 便宜，省 Redshift 存储空间，数据湖场景常用
+- 文件没有针对查询做存储优化，会慢一些
 
 ### 数据怎么出去？
 
 BI 工具
 
 - 例如 Looker、QuickSight、Tableau、Power BI
-- 用带凭证的连接串连接 Redshift
+- 配好带凭证的连接串即可
 
 [用 Python 查询](https://hex.tech/blog/connecting-redshift-python/)
 

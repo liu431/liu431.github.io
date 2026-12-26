@@ -10,7 +10,7 @@ cover: /images/posts/sql-window-first-last-1.jpg
 translated: true
 ---
 
-做分析报表时，我们经常要找出每组里最极端的值，比如订单最少的客户、客户最近购买的商品等。`FIRST_VALUE` 和 `LAST_VALUE` 这两个窗口函数可以帮我们生成带有这类信息的新列。
+做分析时经常要取每组里排头或排尾的值，比如订单最少的客户、某个客户最近买的商品。`FIRST_VALUE` 和 `LAST_VALUE` 这两个窗口函数正好干这个。
 
 ![](/images/posts/sql-window-first-last-1.jpg)
 
@@ -18,15 +18,15 @@ translated: true
 
 ## 窗口函数
 
-`FIRST_VALUE` 和 `LAST_VALUE` 是两种窗口函数。简单说，窗口函数在与当前行相关的一组表行上做计算并返回结果。
+窗口函数就是在“和当前行相关的一组行”上做计算，再把结果返回到当前行。
 
-查询通常包含：
+写法上一般有这几部分：
 
-`OVER()`：表明这是一个窗口函数
+`OVER()`：声明这是窗口函数
 
-`PARTITION BY()`：把窗口从整个数据集缩小到各个分组
+`PARTITION BY()`：按组切窗口，而不是在整个数据集上算
 
-- 如果要多次使用，可以用窗口别名简化
+- 同一个窗口要用多次，可以起别名
 
 `ORDER BY`
 
@@ -46,7 +46,7 @@ translated: true
 
 `LAST_VALUE`：返回表达式在窗口范围内最后一行的值
 
-- 不小心的话这里会出问题（详见[这里](https://stackoverflow.com/questions/42299101/window-functions-last-valueorder-by-asc-same-as-last-valueorder-by-d)）。窗口子句的默认规则会排除掉本来想要的值。解决办法是
+- 这里很容易踩坑（详见[这里](https://stackoverflow.com/questions/42299101/window-functions-last-valueorder-by-asc-same-as-last-valueorder-by-d)）。默认的窗口范围会把你想要的值排除在外，解决办法：
 - `LAST_VALUE(ID) OVER (PARTITION BY ID, DATE(TIME) ORDER BY TIME ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)`
 - `FIRST_VALUE(ID) OVER (PARTITION BY ID, DATE(TIME) ORDER BY TIME DESC)`
 
@@ -63,15 +63,15 @@ FIRST_VALUE | LAST_VALUE
 
 ## 例题：Leetcode 1972. First and Last Call On the Same Day
 
-**数据**：一张表，字段为 (caller\_id, recipient\_id, call\_time)
+**数据**：一张通话表，字段是 (caller\_id, recipient\_id, call\_time)
 
-**问题**：写一条 SQL，找出在**任意一天**里第一通和最后一通电话都是和**同一个人**的用户 ID。无论是主叫还是被叫都算。
+**问题**：写 SQL 找出这样的用户：**某一天**里第一通和最后一通电话是和**同一个人**打的。主叫、被叫都算。
 
 **分析**：
 
-- 主叫和被叫构成一个（无方向的）配对 → 用 `UNION` 得到所有 (caller\_id, recipient\_id) 和 (recipient\_id, caller\_id)
-- 对每个用户，要知道他们每天给谁打了电话 → 用 `FIRST_VALUE` 和 `LAST_VALUE`
-- 条件是“同一个人” → 用 `WHERE` 过滤结果
+- 通话不分方向 → 用 `UNION` 把 (caller\_id, recipient\_id) 和 (recipient\_id, caller\_id) 合在一起
+- 要知道每个用户每天首末两通的对象 → 用 `FIRST_VALUE` 和 `LAST_VALUE`
+- “同一个人” → 用 `WHERE` 过滤
 
 **示例查询：**
 

@@ -16,55 +16,55 @@ translated: true
 
 配套讲解视频：[YouTube](https://www.youtube.com/watch?v=AuyQx6i1eU8)
 
-以下是幻灯片要点。
+下面是幻灯片要点。
 
 **什么是 API？**
 
-API：应用程序编程接口（Application Programming Interface）。
+API 即应用程序编程接口（Application Programming Interface）。
 
-随着 Web 应用成为主流而兴起。它让不同系统可以彼此对话，并提供“积木块”让软件开发更容易。
+它是随着 Web 应用普及而流行起来的：系统之间靠它通信，开发者把它当积木，搭软件省力得多。
 
-可以把它想象成餐厅里的服务员。
+可以把它想成餐厅里的服务员。
 
 ### API 是怎么工作的？
 
 **API 客户端（顾客）**
 
-角色：代表发起请求的用户。
+角色：代表用户发起请求。
 
-动作：向服务员点单，开启对话。
+动作：向服务员点单，对话由此开始。
 
-**API 请求的组成**
+**一个 API 请求包含什么**
 
-- Endpoint（端点）：就像菜单上的某一项——顾客具体想要什么（例如 /drinks）。
-- Method（方法）：下单方式（例如 GET、POST、DELETE）。
-- Parameters（参数）：特殊要求或偏好（例如去冰）。
-- Headers（请求头）：附加说明（例如证明你已满 21 岁）。
+- Endpoint（端点）：菜单上的某一项，也就是顾客要什么（例如 /drinks）。
+- Method（方法）：这一单要做什么操作（例如 GET、POST、DELETE）。
+- Parameters（参数）：口味和要求（例如去冰）。
+- Headers（请求头）：附带信息（例如证明自己已满 21 岁）。
 
 **API 服务器（后厨）**
 
-角色：备餐的后厨团队。
+角色：负责出餐的后厨。
 
-任务：处理身份认证、校验输入、处理请求。
+任务：验明身份、检查输入、处理请求。
 
-**API 响应的组成**
+**一个 API 响应包含什么**
 
-- Status Code（状态码）：像服务员说“您的餐好了！”（例如 200 OK、404 Not Found）。
-- Headers（响应头）：额外信息（例如出餐时间）。
-- Body（响应体）：实际的食物（请求的数据）或一句道歉（错误信息）。
+- Status Code（状态码）：服务员告诉你结果（例如 200 OK、404 Not Found）。
+- Headers（响应头）：附加信息（例如出餐时间）。
+- Body（响应体）：端上来的菜（请求的数据），或者一句抱歉（错误信息）。
 
 ### 什么是 API 认证？
 
-确认你就是你声称的那个人。它保护敏感数据，确保只有授权用户能访问 API。
+就是确认你是你，从而保护敏感数据，只让有权限的人调用 API。
 
 #### 常见方式
 
-**Basic Authentication**：用户名加密码，简单但不安全。
+**Basic Authentication**：用户名加密码，简单，但不安全。
 
-**Bearer Token**：像核对预订的预约码，可快速临时访问。
+**Bearer Token**：像预订时给的取号码，凭号临时通行。
 
-**OAuth**：像派对上限定区域通行的特制手环，通过 Google、Facebook、Microsoft 等第三方授权。
+**OAuth**：像派对上分区通行的手环，由 Google、Facebook、Microsoft 等第三方授权。
 
-**API Key**：像通用入场券，不绑定个人、次数不限；是长期有效的静态凭证，需要妥善保管。
+**API Key**：像一张通用门票，不绑定个人，次数不限。它是长期有效的静态凭证，一定要保管好。
 
 副标题引用来源：[Explain API Basics in Plain English](https://dev.to/polymathsomnath/explain-api-in-plain-english-54h)
