@@ -10,7 +10,7 @@ export const ui = {
     home: 'Home', content: 'Content', article: 'Article', video: 'Video', project: 'Project', apps: 'Apps', about: 'About',
     hello: "Hi, I'm Li.",
     tagline: "Enterprise AI · AI productivity · Healthy living",
-    intro: "I'm from Shanghai. Senior software engineer in New York, shipping production-grade LLM and agentic AI systems for the enterprise. Off the clock I cook, train, write and make videos.",
+    intro: "I'm from Shanghai. Senior software engineer in New York, shipping production-grade LLM and agentic AI systems for the enterprise. Outside work, I cook well, train consistently, and share what I'm learning in tech.",
     read: 'See my work', aboutMe: 'About me',
     pillars: [
       ["Enterprise AI", "LLM, agentic AI and RAG systems, from prototype to production."],
@@ -38,7 +38,7 @@ export const ui = {
     home: '首页', content: '内容', article: '文章', video: '视频', project: '项目', apps: '应用', about: '关于我',
     hello: '你好，我是 Li。',
     tagline: "企业级 AI 落地 · AI 生产力 · 健康生活",
-    intro: "来自上海乡下，现居纽约乡下。高级软件工程师，专注大模型与智能体（AI Agent）的企业级落地。工作之外，做饭、健身，也写文章、做视频。",
+    intro: "来自上海乡下，现居纽约乡下。高级软件工程师，专注大模型与智能体（AI Agent）的企业级落地。工作之外，好好吃饭，认真健身，也爱分享技术学习心得。",
     read: '看内容', aboutMe: '关于我',
     pillars: [
       ["企业级 AI 落地", "大模型、智能体与 RAG，从原型验证到生产部署。"],
