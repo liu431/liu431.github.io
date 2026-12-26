@@ -48,7 +48,7 @@ const nav = [['', t.home], ['content/', t.content], ['apps/', t.apps], ['about/'
   <main class="wrap"><slot /></main>
   <footer class="wrap">
     <p>{t.connect}</p>
-    <div class="links">{links.map(([n, u]) => <a href={u} rel="me noopener">{n}</a>)}<a href={`${prefix(lang)}/rss.xml`}>RSS</a></div>
+    <div class="links">{links.map(([n, u]) => <a href={u} rel="me noopener">{n}</a>)}</div>
   </footer>
 </body>
 </html>
