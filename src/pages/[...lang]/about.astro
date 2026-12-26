@@ -25,7 +25,7 @@ const t = ui[lang];
             <div class="meta"><time>{x.when}</time>{x.kind.map((k) => <span class="tag">{t.kinds[k as keyof typeof t.kinds]}</span>)}</div>
             <strong class="hl">{x.hl[lang]}</strong>
             <div class="role">{lang === 'zh' && x.zhOrg ? x.zhOrg : x.org} · {x[lang][0]}</div>
-            <p>{x[lang][1]}</p>
+            {x[lang][1] && <p>{x[lang][1]}</p>}
           </div>
         </li>
       ))}

@@ -7,7 +7,7 @@ cover: /images/covers/phd-network.svg
 keywords: ["network analysis", "网络分析", "economics", "经济学", "PhD", "博士"]
 links:
   - { label: "Paper (PDF)", url: "/files/phd-placement-paper.pdf" }
-  - { label: "Code", url: "https://nbviewer.jupyter.org/github/liu431/ResearchProjects/blob/master/Econ%20PhD%20Placement%20Research/Network_Placement.ipynb" }
+  - { label: "Code", url: "https://github.com/liu431/ResearchProjects/blob/master/Econ%20PhD%20Placement%20Research/Network_Placement.ipynb" }
 ---
 
 ## Abstract

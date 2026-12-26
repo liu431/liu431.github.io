@@ -11,7 +11,6 @@ const cats = Object.entries(t.cats).filter(([k]) => items.some((i) => i.category
 ---
 <Base lang={lang} title={t.content}>
   <h1>{t.content}</h1>
-  <p class="sub">{t.contentIntro}</p>
   <input id="q" class="searchbox" type="search" placeholder={t.searchHint} aria-label={t.search} autocomplete="off" />
   <div class="chips">
     <button class="on" data-f="">{t.allCats} {items.length}</button>

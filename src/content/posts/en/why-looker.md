@@ -11,7 +11,7 @@ cover: /images/posts/why-looker-1.jpg
 
 ![](/images/posts/why-looker-1.jpg)
 
-*Source: [https://www.doit.com/looker-google-cloud-core-announcement/](https://www.doit.com/looker-google-cloud-core-announcement/)*
+*Source: doit.com*
 
 Looker has become a popular tool for modern data teams, addressing key challenges in data modeling, collaboration, and self-serve analytics. This blog explores the key **pain points** Looker solves, **advantages of Looker**, **system design considerations**, and when Looker might not be the right fit compared to other tools like Tableau and Power BI.
 

@@ -12,7 +12,7 @@ translated: true
 
 ![](/images/posts/why-looker-1.jpg)
 
-*来源：[https://www.doit.com/looker-google-cloud-core-announcement/](https://www.doit.com/looker-google-cloud-core-announcement/)*
+*来源：doit.com*
 
 Looker 已经成为现代数据团队的热门工具，解决数据建模、协作和自助分析中的关键难题。这篇文章讨论 Looker 解决的主要**痛点**、**Looker 的优势**、**系统设计考量**，以及与 Tableau、Power BI 等工具相比，什么时候 Looker 可能并不合适。
 

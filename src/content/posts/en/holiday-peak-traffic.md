@@ -76,7 +76,7 @@ Capacity Planning
 
 Performance Testing
 
--   In 2022, Nike faced severe issues during Black Friday due to insufficient performance readiness. [Read more](https://www.justaftermidnight247.com/insights/black-friday-cyber-monday-2024-will-crash-your-website-unless-you-follow-these-5-tips/#:~:text=required%20steps%20beforehand.-,Nike,cost%20the%20prettiest%20of%20pennies.)
+-   In 2022, Nike faced severe issues during Black Friday due to insufficient performance readiness.
 -   Stress testing and load testing tools such as Apache JMeter, Gatling, and Locust are used to simulate peak loads and identify system bottlenecks.
 
 Site-Wide Load Testing
@@ -163,7 +163,6 @@ Pod Architecture: Shopify used pods to ensure scalability, reliability, and disa
 -   [How Etsy Prepared for Historic Volumes of Holiday Traffic in 2020](https://www.etsy.com/codeascraft/how-etsy-prepared-for-historic-volumes-of-holiday-traffic-in-2020?ref=codeascraft)
 -   [Fearless Shared Postmortems — CRE Life Lessons](https://cloud.google.com/blog/products/gcp/fearless-shared-postmortems-cre-life-lessons)
 -   [Automating Anomaly Detection in E-commerce Traffic Patterns](https://aws.amazon.com/blogs/industries/automating-anomaly-detection-in-ecommerce-traffic-patterns/)
--   [Nike Black Friday 2022 Performance Issues](https://www.justaftermidnight247.com/insights/black-friday-cyber-monday-2024-will-crash-your-website-unless-you-follow-these-5-tips/#:~:text=required%20steps%20beforehand.-,Nike,cost%20the%20prettiest%20of%20pennies.)
 -   [How Shopify Built Their BFCM 2023 Globe](https://shopify.engineering/how-we-built-shopifys-bfcm-2023-globe)
 
 As tech leaders, it is essential to prioritize planning, testing, and continual learning to succeed during peak seasons. A combination of long-term scalability and short-term readiness ensures smooth operation and a superior customer experience during high-traffic events.

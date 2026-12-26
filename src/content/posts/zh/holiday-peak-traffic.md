@@ -77,7 +77,7 @@ _案例：Affirm_ 在 2023 年 BFCM 更高并发下遇到提交延迟上升。�
 
 性能测试
 
-- 2022 年 Nike 因性能准备不足在黑色星期五出现严重问题。[延伸阅读](https://www.justaftermidnight247.com/insights/black-friday-cyber-monday-2024-will-crash-your-website-unless-you-follow-these-5-tips/#:~:text=required%20steps%20beforehand.-,Nike,cost%20the%20prettiest%20of%20pennies.)
+- 2022 年 Nike 因性能准备不足在黑色星期五出现严重问题。
 - 用 Apache JMeter、Gatling、Locust 等压力和负载测试工具模拟峰值负载、找出系统瓶颈。
 
 全站压测
@@ -164,7 +164,6 @@ Pod 架构：Shopify 用 pod 保证扩展性、可靠性和灾难恢复。Pod �
 -   [How Etsy Prepared for Historic Volumes of Holiday Traffic in 2020](https://www.etsy.com/codeascraft/how-etsy-prepared-for-historic-volumes-of-holiday-traffic-in-2020?ref=codeascraft)
 -   [Fearless Shared Postmortems — CRE Life Lessons](https://cloud.google.com/blog/products/gcp/fearless-shared-postmortems-cre-life-lessons)
 -   [Automating Anomaly Detection in E-commerce Traffic Patterns](https://aws.amazon.com/blogs/industries/automating-anomaly-detection-in-ecommerce-traffic-patterns/)
--   [Nike Black Friday 2022 Performance Issues](https://www.justaftermidnight247.com/insights/black-friday-cyber-monday-2024-will-crash-your-website-unless-you-follow-these-5-tips/#:~:text=required%20steps%20beforehand.-,Nike,cost%20the%20prettiest%20of%20pennies.)
 -   [How Shopify Built Their BFCM 2023 Globe](https://shopify.engineering/how-we-built-shopifys-bfcm-2023-globe)
 
 作为技术负责人，要在旺季取得成功，就必须重视规划、测试和持续学习。长期的可扩展性与短期的准备相结合，才能在高流量时刻保证平稳运行和出色的顾客体验。

@@ -50,7 +50,7 @@
   "title": "How to get into AI in 2026",
   "date": "2026-01-01",
   "category": "career",
-  "zh": "分享进入 AI 领域的几条经过验证的原则。",
+  "zh": "进入 AI 领域的几条实用原则。",
   "en": "Proven principles for getting into AI in 2026.",
   "titleZh": "2026 年如何进入 AI 领域"
  },
@@ -174,11 +174,11 @@
  },
  {
   "id": "Ytl8buqP_oA",
-  "title": "Leetcode 2043 Kth Distinct String in an Array (Python)",
+  "title": "Leetcode 2053 Kth Distinct String in an Array (Python)",
   "date": "2024-04-17",
   "category": "tech",
-  "zh": "LeetCode 2043：数组中第 K 个独特字符串（Python）。",
-  "en": "LeetCode 2043: kth distinct string in an array, in Python.",
+  "zh": "LeetCode 2053：数组中第 K 个独特字符串（Python）。",
+  "en": "LeetCode 2053: kth distinct string in an array, in Python.",
   "titleZh": "LeetCode 2053：数组中第 K 个独一无二的字符串（Python）"
  },
  {

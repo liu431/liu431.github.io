@@ -7,7 +7,7 @@ cover: /images/covers/yelp.svg
 keywords: ["Yelp", "machine learning", "机器学习", "satisfaction", "满意度"]
 links:
   - { label: "论文 PDF", url: "/files/yelp-paper.pdf" }
-  - { label: "代码", url: "https://nbviewer.jupyter.org/github/liu431/ResearchProjects/blob/master/Modeling%20Customer%20Satisfaction%20from%20Yelp%20Data/Yelp_satisfaction_project.ipynb" }
+  - { label: "代码", url: "https://github.com/liu431/ResearchProjects/blob/master/Modeling%20Customer%20Satisfaction%20from%20Yelp%20Data/Yelp_satisfaction_project.ipynb" }
 translated: true
 ---
 
