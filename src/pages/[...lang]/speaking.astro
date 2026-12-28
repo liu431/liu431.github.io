@@ -5,20 +5,47 @@ import { ui, langPaths, type Lang } from '../../i18n';
 export const getStaticPaths = langPaths;
 const lang = Astro.props.lang as Lang;
 const t = ui[lang];
-const cover = talks.find((x) => x.photo)!.photo;
+const src = (p: string) => `/images/talks/${p}.jpg`;
 ---
-<Base lang={lang} title={t.speaking} description={t.speakingIntro} image={`/images/talks/${cover}.jpg`}>
-  <div class="prose">
+<Base lang={lang} title={t.speaking} description={t.speakingIntro} image={src(talks[0].photos[0])}>
+  <div class="talks">
     <h1>{t.speaking}</h1>
     <p>{t.speakingIntro}</p>
     <div class="keywords">{t.speakingTopics.map((x) => <span class="tag">{x}</span>)}</div>
-    {talks.map((x) => (
+    {talks.map((x, n) => (
       <section class="talk">
-        <h2>{x[lang][0]}</h2>
-        <div class="meta"><time>{x.date[lang]}</time></div>
-        <p>{x[lang][1]}</p>
-        {x.photo && <img src={`/images/talks/${x.photo}.jpg`} alt={x[lang][0]} loading="lazy" />}
+        <div class="shots">
+          <div class="slides" tabindex="0">
+            {x.photos.map((p, i) => <img src={src(p)} alt={`${x[lang][0]} ${i + 1}`} loading={n ? 'lazy' : 'eager'} />)}
+          </div>
+          {x.photos.length > 1 && (
+            <Fragment>
+              <button type="button" class="prev" aria-label={t.prevPhoto}>‹</button>
+              <button type="button" class="next" aria-label={t.nextPhoto}>›</button>
+              <div class="dots">{x.photos.map((_, i) => <button type="button" class={i ? '' : 'on'} aria-label={`${t.photo} ${i + 1}`} />)}</div>
+            </Fragment>
+          )}
+        </div>
+        <div>
+          <h2>{x[lang][0]}</h2>
+          <div class="meta"><time>{x.date[lang]}</time></div>
+          <p>{x[lang][1]}</p>
+        </div>
       </section>
     ))}
   </div>
 </Base>
+<script>
+  // 一场有多张照片时：箭头、圆点和手指滑动都能切换
+  for (const box of document.querySelectorAll('.shots')) {
+    const slides = box.querySelector<HTMLElement>('.slides')!;
+    const dots = [...box.querySelectorAll<HTMLButtonElement>('.dots button')];
+    if (!dots.length) continue;
+    const at = () => Math.round(slides.scrollLeft / slides.clientWidth);
+    const go = (i: number) => slides.scrollTo({ left: ((i + dots.length) % dots.length) * slides.clientWidth, behavior: 'smooth' });
+    box.querySelector<HTMLButtonElement>('.prev')!.onclick = () => go(at() - 1);
+    box.querySelector<HTMLButtonElement>('.next')!.onclick = () => go(at() + 1);
+    dots.forEach((d, i) => (d.onclick = () => go(i)));
+    slides.addEventListener('scroll', () => dots.forEach((d, i) => d.classList.toggle('on', i === at())), { passive: true });
+  }
+</script>

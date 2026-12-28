@@ -145,4 +145,19 @@ footer p { margin:0 0 8px; }
 .ap-big b { font-size:28px; }
 .ap-ideas { display:grid; gap:8px; }
 .ap-idea { border:1px solid var(--aline); border-radius:10px; padding:8px 10px; }
-.talk h2 { margin-bottom:4px; } .talk p { margin:4px 0 0; } .prose .talk img { width:100%; margin:12px 0 0; }
+/* 演讲页：左图右文，窄屏上下排 */
+.talks { max-width:960px; margin:0 auto; }
+.talk { display:grid; grid-template-columns:minmax(0,11fr) minmax(0,9fr); gap:32px; align-items:center; padding:32px 0; border-top:1px solid var(--line); }
+.talks .keywords + .talk { margin-top:28px; }
+.talk h2 { margin:0 0 6px; font-size:21px; } .talk p { margin:8px 0 0; color:var(--soft); }
+.shots { position:relative; }
+.slides { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; border-radius:14px; background:var(--tint); }
+.slides::-webkit-scrollbar { display:none; }
+.slides img { flex:0 0 100%; width:100%; aspect-ratio:16/10; object-fit:cover; scroll-snap-align:start; display:block; }
+.shots button { cursor:pointer; border:0; padding:0; }
+.shots .prev, .shots .next { position:absolute; top:50%; transform:translateY(-50%); width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.88); color:var(--ink); font-size:22px; line-height:1; box-shadow:0 2px 8px rgba(0,0,0,.2); }
+.shots .prev { left:10px; } .shots .next { right:10px; }
+.dots { position:absolute; bottom:10px; left:0; right:0; display:flex; justify-content:center; gap:7px; }
+.dots button { width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,.55); box-shadow:0 0 3px rgba(0,0,0,.5); }
+.dots button.on { background:#fff; transform:scale(1.25); }
+@media (max-width:720px) { .talk { grid-template-columns:minmax(0,1fr); gap:14px; padding:24px 0; } }
