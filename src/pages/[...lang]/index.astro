@@ -13,7 +13,7 @@ const items = (await getFeed(lang)).slice(0, 8);
     <div>
       <h1>{t.hello}</h1>
       <p class="lead">{t.tagline}</p>
-      <p>{t.intro}</p>
+      <p>{t.short}</p>
       <div class="actions"><a class="btn" href={`${prefix(lang)}/content/`}>{t.read}</a><a class="btn ghost" href={`${prefix(lang)}/about/`}>{t.aboutMe}</a></div>
     </div>
     <img class="portrait" src="/images/cover.jpg" alt="Li Liu" width="960" height="1200" />

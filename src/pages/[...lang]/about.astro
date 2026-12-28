@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import RouteMap from '../../components/RouteMap.astro';
-import { resume, links, talks } from '../../data/site';
+import { resume } from '../../data/site';
 import { ui, langPaths, prefix, type Lang } from '../../i18n';
 export const getStaticPaths = langPaths;
 const lang = Astro.props.lang as Lang;
@@ -10,9 +10,7 @@ const t = ui[lang];
 <Base lang={lang} title={t.about}>
   <div class="prose">
     <h1>{t.about}</h1>
-    <p class="lead">{t.tagline}</p>
     <p>{t.intro}</p>
-    <div class="links">{links.map(([n, u]) => <a href={u}>{n}</a>)}</div>
     <h2>{t.edgesTitle}</h2>
     <ul>{t.edges.map(([h, p]) => <li><strong>{h}</strong>{lang === 'zh' ? '：' : ': '}{p}</li>)}</ul>
     <h2>{t.journey}</h2>
@@ -32,7 +30,6 @@ const t = ui[lang];
     </ul>
     <h2>{t.talks}</h2>
     <p><a href={`${prefix(lang)}/speaking/`}>{t.seePhotos} →</a></p>
-    <ul>{talks.map((x) => <li><strong>{x[lang][0]}</strong> ({x.when}){lang === 'zh' ? '：' : ': '}{x[lang][1]}</li>)}</ul>
     <h2>{t.certs}</h2>
     <ul>{resume.certs.map((c) => <li>{c}</li>)}</ul>
   </div>

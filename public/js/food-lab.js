@@ -48,11 +48,10 @@
   };
 
   // ---------- 饮食与热量 ----------
-  const diet = { filter: 'all', tags: [], sort: 'pick', open: false, dish: null, top: 0 };
+  const diet = { filter: 'all', sort: 'pick', dish: null, top: 0 };
   const FILTERS = { all: [T('全部', 'All'), () => true], combo: GOOD.combo, protein: GOOD.protein, veg: GOOD.veg, improve: [T('待改进', 'To improve'), (d) => d.health <= 75] };
   const SORTS = { pick: [T('精选在前', 'Picks first'), null], cook: [T('厨艺分最高在前', 'Best cooking score'), (a, b) => b.score - a.score], protein: [T('蛋白质最高在前', 'Most protein'), (a, b) => b.protein_g - a.protein_g], kcal: [T('热量最低在前', 'Fewest calories'), (a, b) => a.kcal - b.kcal] };
   const goodOf = (d) => Object.keys(GOOD).filter((k) => GOOD[k][1](d));
-  const tagsOf = (d) => [...goodOf(d).map((v) => `good:${v}`), ...d.issues.map((v) => `issue:${v}`), `slot:${d.slot}`, ...d.protein.map((v) => `protein:${v}`), ...(d.cuisine === 'other' ? [] : [`cuisine:${d.cuisine}`])];
 
   const face = (value, max, label, [good, ok]) => {
     const level = value >= good ? 0 : value >= ok ? 1 : 2;
@@ -75,31 +74,16 @@
   function viewDiet(redraw) {
     if (diet.dish) return viewDish(diet.dish, () => { diet.dish = null; redraw(diet.top); });
     const set = (patch) => { Object.assign(diet, patch); redraw(true); };
-    const list = data.dishes.filter((d) => FILTERS[diet.filter][1](d) && diet.tags.every((t) => tagsOf(d).includes(t)));
+    const list = data.dishes.filter((d) => FILTERS[diet.filter][1](d));
     if (SORTS[diet.sort][1]) list.sort(SORTS[diet.sort][1]);
-    const count = {};
-    for (const d of list) for (const t of tagsOf(d)) count[t] = (count[t] || 0) + 1;
-    const chips = el('div', 'ap-toolbar ap-filters', ...Object.entries(FILTERS).map(([k, [name]]) => button('ap-chip', diet.filter === k, () => set({ filter: k, tags: [] }), name)));
-    const tagBox = el('details', 'ap-tags', el('summary', '', el('b', '', T('按标签筛选', 'Filter by tag')), el('span', 'ap-muted', T(' · 可多选，同时满足', ' · pick several to narrow down'))));
-    tagBox.open = diet.open;
-    tagBox.ontoggle = () => { diet.open = tagBox.open; };
-    for (const [kind, [title]] of Object.entries(TAG)) {
-      const ids = Object.keys(count).filter((t) => t.startsWith(`${kind}:`)).sort((a, b) => count[b] - count[a]);
-      if (!ids.length) continue;
-      tagBox.append(el('div', 'ap-muted', title), el('div', 'ap-toolbar', ...ids.map((id) => {
-        const on = diet.tags.includes(id);
-        return button(`ap-chip ap-tag ${kind === 'good' ? 'good' : ''}`, on, () => set({ tags: on ? diet.tags.filter((x) => x !== id) : [...diet.tags, id] }), `${tagName(kind, id.slice(kind.length + 1))} `, el('small', '', String(count[id])));
-      })));
-    }
-    if (diet.tags.length) tagBox.append(button('ap-link', null, () => set({ tags: [] }), T('清除标签', 'Clear tags')));
+    const chips = el('div', 'ap-toolbar ap-filters', ...Object.entries(FILTERS).map(([k, [name]]) => button('ap-chip', diet.filter === k, () => set({ filter: k }), name)));
     const select = el('select', '', ...Object.entries(SORTS).map(([k, [name]]) => new Option(name, k, false, diet.sort === k)));
     select.onchange = () => set({ sort: select.value });
-    return [chips, tagBox, el('div', 'ap-toolbar', el('label', 'ap-muted', `${T('排序', 'Sort')} `, select), el('span', 'ap-muted ap-count', T(`${list.length} 道菜`, `${list.length} dishes`))),
-      list.length ? el('div', 'ap-grid', ...list.map((d) => card(d, () => { diet.dish = d; diet.top = screen.scrollTop; redraw(0); }))) : el('p', 'ap-muted', T('没有同时符合的菜，少选一个标签试试。', 'Nothing matches. Try another filter.'))];
+    return [chips, el('div', 'ap-toolbar', el('label', 'ap-muted', `${T('排序', 'Sort')} `, select), el('span', 'ap-muted ap-count', T(`${list.length} 道菜`, `${list.length} dishes`))),
+      list.length ? el('div', 'ap-grid', ...list.map((d) => card(d, () => { diet.dish = d; diet.top = screen.scrollTop; redraw(0); }))) : el('p', 'ap-muted', T('没有符合的菜。', 'Nothing matches.'))];
   }
 
   // ---------- 营养趋势 ----------
-  let span = 30;
   function chart(key, days) {
     const goal = data.trend.goal[key];
     const max = Math.max(goal, ...days.map((d) => d[key][0] + d[key][1])) * 1.08;
@@ -118,44 +102,35 @@
     return panel(name, T(`目标 ${goal} ${unit}`, `Goal ${goal} ${unit}`), cols, el('div', 'ap-axis', el('span', '', days[0].d), el('span', '', days.at(-1).d)), out);
   }
   function viewTrends(redraw) {
-    const days = data.trend.days.slice(-span);
+    const days = data.trend.days;
     const status = { ok: [T('达标', 'On track'), 'good'], high: [T('偏高', 'High'), 'bad'], low: [T('偏低', 'Low'), 'warn'] };
     return [
-      el('div', 'ap-toolbar', ...[14, 30].map((n) => button('ap-chip', span === n, () => { span = n; redraw(true); }, T(`最近 ${n} 天`, `Last ${n} days`)))),
       panel(T('这周吃得怎么样', 'This week'), T('近 7 天日均 / 目标', '7-day daily average / goal'), ...data.trend.score.map((s) => el('div', 'ap-score',
         el('span', '', METRIC[s.key][0]), el('span', 'ap-num', `${s.value} / ${s.goal} ${METRIC[s.key][1]}`), el('span', `ap-badge ${status[s.status][1]}`, status[s.status][0])))),
-      panel(T('下周可以这样调整', 'Ideas for next week'), null, ...data.trend.todo.map((x, i) => {
+      panel(T('下周可以这样调整', 'Ideas for next week'), null, ...data.trend.todo.slice(0, 2).map((x, i) => {
         const v = x[zh ? 'zh' : 'en'];
         return el('div', 'ap-todo', el('b', '', `${i + 1}. ${v[0]}`), zh ? el('div', 'ap-muted', v[1]) : null, el('div', 'ap-tip', `→ ${v.at(-1)}`));
       })),
       el('div', 'ap-legend ap-muted', el('span', 'k-real', T('实拍', 'Photographed')), el('span', 'k-fill', T('漏拍补全', 'Filled in')), el('span', 'k-goal', T('目标', 'Goal'))),
       chart('kcal', days), chart('protein_g', days),
-      el('p', 'ap-muted', T('蛋白质目标会随训记里的训练量自动上调。', 'The protein target rises with the training volume logged in Xunji.')),
     ];
   }
 
   // ---------- 厨艺 ----------
-  let group = 0;
   function viewCooking(redraw) {
     const low = data.dims.reduce((a, b) => (b.value < a.value ? b : a));
-    const g = data.ingredients[group];
-    const max = Math.max(...g.items.map((i) => i.eaten));
-    const CUISINE = TAG.cuisine[1];
     return [
       panel(T('我的厨艺', 'My cooking'), T(`评了 ${data.rated} 道`, `${data.rated} dishes scored`),
-        el('div', 'ap-big', el('b', '', String(data.average)), el('span', 'ap-muted', T(' / 10 分。5 分是普通家常，7 分是用心且好看', ' / 10. 5 is everyday cooking, 7 is careful and good-looking'))),
+        el('div', 'ap-big', el('b', '', String(data.average)), el('span', 'ap-muted', T(' / 10 分', ' / 10'))),
         el('div', 'ap-cols ap-weeks', ...data.weeks.map((w) => { const c = el('span', 'ap-col', el('small', '', String(w.score)), el('i')); c.lastChild.style.height = `${w.score * 9}%`; return c; })),
         el('div', 'ap-axis', el('span', '', data.weeks[0].d), el('span', '', data.weeks.at(-1).d)),
         ...data.dims.map((d) => hbar(DIM[d.key], d.value, 10, d.value, undefined, d.key === low.key ? 'low' : '')),
-        el('p', 'ap-tip', T(`先练「${DIM[low.key]}」`, `Work on ${DIM[low.key].toLowerCase()} first`)),
-        el('p', 'ap-muted', T('做得最多：', 'Cooked most: ') + data.repeats.map((r) => `${P([r.zh, r.en])} ×${r.n}`).join(T('、', ', ')))),
-      panel(T('常吃的食材', 'Ingredients'), T('深色部分是自己做的', 'dark = home-cooked'),
-        el('div', 'ap-toolbar', ...data.ingredients.map((x, i) => button('ap-chip', i === group, () => { group = i; redraw(true); }, P([x.zh, x.en])))),
-        ...g.items.map((i) => hbar(P([i.zh, i.en]), i.eaten, max, `${i.eaten} · ${i.cooked}`, i.cooked))),
-      panel(T('自己做的菜系', 'Cuisines I cook'), null, ...data.cuisines.map((c) => hbar(P(CUISINE[c.key] || [c.key, c.key]), c.n, data.cuisines[0].n, T(`${c.n} 餐`, `${c.n}`)))),
-      panel(T('下一道可以试试', 'Try next'), T('最近很少或还没做过', 'rarely or never made'), el('div', 'ap-ideas', ...data.ideas.map((x) => {
-        const [name, why, dish, skill] = x[zh ? 'zh' : 'en'];
-        return el('div', 'ap-idea', el('b', '', name), el('div', 'ap-muted', why), el('div', '', dish), el('div', 'ap-tip', T(`练：${skill}`, `Skill: ${skill}`)));
+        el('p', 'ap-tip', T(`先练「${DIM[low.key]}」`, `Work on ${DIM[low.key].toLowerCase()} first`))),
+      panel(T('下一道试试', 'Cook next'), null, el('p', 'ap-muted', data.need[zh ? 'zh' : 'en']), el('div', 'ap-ideas', ...data.recipes.map((x) => {
+        const [name, why, source] = x[zh ? 'zh' : 'en'];
+        const a = el('a', 'ap-idea', el('span', 'ap-icon', x.icon), el('span', '', el('b', '', name), el('span', 'ap-muted', why), el('span', 'ap-watch', `▶ YouTube · ${source}`)));
+        a.href = x.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        return a;
       }))),
     ];
   }

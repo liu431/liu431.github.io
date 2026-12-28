@@ -95,11 +95,7 @@ footer p { margin:0 0 8px; }
 .ap :focus-visible { outline:2px solid var(--ablue); outline-offset:1px; }
 .ap-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin:0 0 10px; }
 .ap .ap-chip[aria-pressed=true] { background:var(--ablue); border-color:var(--ablue); color:#fff; }
-.ap .ap-tag { border-radius:99px; padding:2px 10px; font-size:13px; }
-.ap .ap-tag.good:not([aria-pressed=true]) { background:var(--tint); border-color:transparent; color:var(--accent); } .ap-tag small { opacity:.65; }
 .ap .ap-link { border:0; background:none; color:var(--ablue); padding:0; }
-.ap-tags { border:1px solid var(--aline); border-radius:12px; padding:8px 12px; margin-bottom:10px; }
-.ap summary { cursor:pointer; }
 .ap select { font:inherit; color:var(--atext); background:var(--acard); border:1px solid var(--aline); border-radius:8px; padding:4px 8px; }
 .ap-count { margin-left:auto; }
 .ap-muted { color:var(--amuted); font-size:12.5px; }
@@ -146,7 +142,8 @@ footer p { margin:0 0 8px; }
 .ap-legend .k-goal::before { height:0; width:14px; background:none; border-top:1.5px dashed var(--atext); vertical-align:middle; }
 .ap-big b { font-size:28px; }
 .ap-ideas { display:grid; gap:8px; }
-.ap-idea { border:1px solid var(--aline); border-radius:10px; padding:8px 10px; }
+.ap-idea { display:flex; gap:12px; align-items:center; border:1px solid var(--aline); border-radius:12px; padding:9px 12px; color:var(--atext); }
+.ap-idea > span:last-child { display:grid; line-height:1.45; } .ap-icon { font-size:26px; } .ap-watch { color:var(--ablue); font-size:12.5px; }
 /* 演讲页：左图右文，窄屏上下排 */
 .talks { max-width:960px; margin:0 auto; }
 .talk { display:grid; grid-template-columns:minmax(0,11fr) minmax(0,9fr); gap:32px; align-items:center; padding:32px 0; border-top:1px solid var(--line); }

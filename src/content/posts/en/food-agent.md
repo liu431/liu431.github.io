@@ -1,96 +1,75 @@
 ---
 title: "My personal AI agent for better nutrition"
-description: "I take a photo, a small local model does the nutrition. How the system works, what went wrong, and how it learned to help me decide what to eat next."
+description: "I take a photo and a small local model works out the nutrition. How I built it, how I evaluate it, and how it helps me get a little better every day."
 keywords: ["food", "饮食", "nutrition", "营养", "cooking", "厨艺", "health", "健康", "agent", "智能体", "local LLM", "本地大模型", "Ollama"]
 date: 2026-12-25
 category: health
 cover: /images/posts/dish-1.jpg
 ---
 
-People who work out share a certain confidence: I trained today, so whatever I eat today is fine.
+Since 2018, whenever a meal looked good, I have taken a photo before eating it. I had a lovely plan: one day, when life slowed down, I would make a cup of tea, go through them one by one, and properly analyze everything I had eaten.
 
-I had it too. Then I tried to check whether I was getting enough protein, and found I could tell you exactly how many sets I did yesterday, but had to think hard about what I ate for lunch.
+Eight years later there are more than two thousand meals in my phone. Life has not slowed down. But AI showed up first, and it is open source and free.
 
-I have used food logging apps. I lasted about as long as most gym memberships. Search for every dish, type in the grams, and by the time I was done the food was cold.
+Anyone who trains knows that results are 30% gym and 70% kitchen. Get enough protein, keep an eye on calories. Knowing it is easy; logging every single meal is not. I have used food logging apps, and by the time I had searched for each dish and typed in the grams, the food was cold.
 
-Luckily I have an old habit: no photo, no eating. I started in grad school in 2018, and there are now more than two thousand meals sitting in my phone. Since the photos were already there, I put AI to work.
+So I built an AI agent. I keep taking the photos, and it does the analysis.
 
 <div class="keywords"><span class="tag">Open-source Qwen</span><span class="tag">Runs locally</span><span class="tag">Zero API cost</span><span class="tag">Automatic photo sync</span><span class="tag">Synced with training</span></div>
 
-## Play with it first
+## What the app looks like
 
-This is a demo modeled on the app I use. Click anything, you cannot break it. The data is real and I cooked the food. The photos, I admit, were hand-picked.
+This demo is clickable: nutrition and scores for each dish, trends over the past month, and what to cook next.
 
 <div class="ap" data-food="app"></div>
 
 ## How the system works
 
-Everything runs on an M4 MacBook Air. No server, no cloud. A photo goes through six steps:
+A photo goes through five steps, all on my MacBook Air:
 
-1. **Find**: once photos sync from my phone to the Mac, a background job checks every 3 minutes and queues anything new. There is no upload button.
-2. **Queue**: one photo at a time. I wanted to run five at once, then accepted that there is only one model doing the work, and lining photos up side by side does not make it faster.
-3. **Recognize**: decide whether this is a meal I am about to eat, then name the dishes, estimate grams and nutrition, and hand it all in using a fixed format.
-4. **Check**: code checks the format and the logic, and sends bad answers back for a rewrite.
-5. **Add up**: meal and daily totals are computed in code. Asking a small model to do sums is like asking me to julienne potatoes with my eyes closed.
-6. **Advise**: compare the last 7 days with my goals and list what to change first.
+1. **Find**: photos sync from my phone, and a background job checks every 3 minutes and queues anything new.
+2. **Recognize**: decide whether it is a meal I am about to eat, then name the dishes and estimate portions and nutrition.
+3. **Check**: code checks the format and logic, and sends bad answers back with the reason.
+4. **Add up**: meal and daily totals are computed in code. Small models should not do sums.
+5. **Advise**: compare the last 7 days with my goals, then tell me what to change first and what to cook next.
 
-The backend is Python and FastAPI, data lives in SQLite, and the model runs in Ollama. Progress is saved at every step, so a restart picks up where it left off.
+The backend is Python and FastAPI, data lives in SQLite, and the model runs in Ollama.
 
-## Why a small 9B model
+## Why an open-source 9B model
 
-I use the open-source Qwen 3.5 9B. My requirements were modest: it can read images; it does as it is told, so when I ask for JSON I do not get an essay; and it fits on a laptop with 24 GB of memory. It takes about 8 GB, which leaves enough for a browser.
+**Cost comes first.** Qwen 3.5 9B is open source and free, and runs on a laptop with 24 GB of memory. A few thousand photos took more than 40 hours, and changing a rule means running them again. If I paid per photo, I would probably stop improving it.
 
-A large cloud model would probably be more accurate. But a few thousand photos of my meals, taken together, are more or less my life over the past several years, and I would rather not mail that to someone.
+**Then there is where things are heading.** I think everyone will have their own agent. Models can be swapped at any time. What is really yours is the harness around them: the prompts, the checks, the tools, and the way feedback flows. You can shape all of that to your needs, and an idea can be built, deployed and in use the same day.
 
-Running locally also makes reruns painless. Each photo takes 20 to 30 seconds, and the backlog took more than 40 hours in total. If I paid per photo, I would check my wallet before every prompt change.
+## The hardest part is evaluation
 
-And it does follow instructions. Out of more than 8,000 calls, only about 20 were rejected. The right format does not mean the right answer, though, which is where the fun starts.
+Getting AI to produce a number is easy. Knowing whether it is right is hard. That is evaluation, and it was the most important step in this project. I started small:
 
-## What went wrong
+1. **Run a small batch**: about two months of recent photos.
+2. **Review by hand**: I went through them one by one, marked the mistakes and noted what was wrong.
+3. **Learn from the mistakes**: AI looks for patterns in that feedback and revises the prompt and the checks, then I run it again.
+4. **Widen the scope**: once the results held up, I added more photos and kept reviewing and revising.
 
-### It thought the supermarket was my dinner table
+The prompt is now on its seventh version. The reviews also turned up some funny mistakes:
 
-I also take photos at the supermarket. So according to its records, I once ate an entire display case of raw lamb.
+- **Mistaking the supermarket for my table**: a meat case I photographed was logged as my meal. Now the model first has to answer "has this been served to me?", which turned up more than 180 "meals" I never ate.
+- **Telling me to add butter**: I was watching my fat intake, and it suggested finishing a dish with butter. Tips like that now get sent back.
+- **The checks get it wrong too**: the model wrote "no display case nearby," my code saw only "display case," and rejected it anyway.
 
-Now it has to answer one question before anything else: has this food been served to me? Shelves, display cases, menus, buffet counters and raw ingredients do not count. I asked only that question of two thousand-odd old photos, with no need to redo the rest, and it turned up more than 180 "meals" I had never eaten.
+Anything I correct by hand always wins, and no rerun overwrites it.
 
-### The code checking it made a fool of itself too
+## More than a dashboard
 
-Sometimes the model contradicts itself: the description says "display case," the verdict says "served meal." So I added a check that sends contradictions back.
+The first version had trend charts and goal lines, and it looked decent. But after looking at it, I still did not know what to change at the next meal.
 
-Then it dutifully wrote "there are no shelves or display cases nearby," and that was sent back as well. My code recognized the words "display case" but not the "no" in front of them. I ended up teaching the code reading comprehension.
+That is my biggest takeaway about building AI products. A workflow and a dashboard are only the start. What matters is helping people see where they stand and get better bit by bit: monitor and improve. So I added:
 
-### It told me to add butter
+- **What to change first**: if I had fried food 3 times in 7 days, keep it to once next week. One tap shows which meals.
+- **What to cook next**: it recommends dishes for whatever nutrition I am short on, along with YouTube videos showing how to make them.
+- **Goals that follow my training**: it syncs my workouts from Xunji, a Chinese training app, and raises my protein target as my training volume goes up.
 
-I am trying to get lean. It looked at my cooking and suggested butter. From a flavor standpoint, it was not wrong. From my standpoint, it was a double agent.
+Now, after I cook, I check whether the new dish scored higher and whether this week moved me closer to my goals. My cooking averages 6.4 out of 10, a long way from a chef's, but at least I no longer have to guess whether I am improving.
 
-The prompt now says health comes first, and code checks again. If a tip involves adding butter or extra oil, the model has to come up with another one. If it still insists, the app swaps in a healthy tip I wrote in advance.
-
-## Letting the feedback run itself
-
-I did not want to sit there grading its homework every day, so feedback works in three layers:
-
-- **The machine checks first**: a bad answer goes back with the reason, and the model gets up to two more tries. Most problems end here, and I never hear about them.
-- **I correct it**: if it gets a dish wrong, I fix it, or leave a note and have it look again. My corrections always win, and no rerun overwrites them.
-- **Batch upgrades**: prompts have version numbers. When the rules change, old results count as out of date and can be redone in one batch, not one photo at a time.
-
-## My biggest lesson: a chart does not make decisions
-
-I was very pleased with the first version. Calories, protein, omega-3, all with trend charts and goal lines. It looked very professional.
-
-And then? I would see 82 g of fat against a goal of 60, think "huh, that's over," close the page, and have the same dinner anyway.
-
-That is when I realized that extracting the data and drawing it nicely was only half the job. What I wanted to know was what to change at the next meal. So that is where the rest of the work went:
-
-- **Only the few things to change first**: such as "fried food 3 times in 7 days," followed by "keep it to once next week, and swap fried chicken for roast."
-- **Traceable to the meal**: one tap shows which dish on which day pushed the number up. There is no arguing with it.
-- **Goals that follow my training**: the app syncs my workouts from Xunji, a Chinese training app. As I train more, the protein target rises toward 2.0 g per kg of body weight. It only goes up, because I know how good I am at finding excuses.
-- **A next step for cooking, too**: after scoring a dish, it tells me what to practice. Lately it wants me to make scallops, because I need to work on my sear.
-
-What to change first comes from written rules, not from the model improvising, so I can always ask it "says who?"
-
-I build AI products at work as well, and the reminder applies there too: it has only helped once the user knows what to do next.
-
-As for me, I still eat fried chicken. I just stop first and check whether I have used up this week's quota.
+Along the way I found that evaluating AI and evaluating myself work the same way: set a goal, look at the result, change a little.
 
 <script src="/js/food-lab.js" defer></script>
