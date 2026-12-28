@@ -11,11 +11,11 @@ I love cooking, and I take my training seriously. The longer I train, the cleare
 
 <div class="keywords"><span class="tag">Open-source Qwen</span><span class="tag">Runs locally</span><span class="tag">Zero API cost</span><span class="tag">Fully automatic</span><span class="tag">Synced with training</span></div>
 
-## From my table
+## Try the app
 
-Food first. These are my favorite plates. Filter by protein or meal, and tap one to see its nutrition and the scores the app gave it.
+This is a clickable replica of the app on my computer, filled with my real records and a selection of my better-looking dishes. Switch between the three tabs, filter, sort and tap the charts.
 
-<div class="fl" data-food="dishes"></div>
+<div class="ap" data-food="app"></div>
 
 ## After the photo
 
@@ -50,11 +50,7 @@ Hitting the numbers is the floor. I also want the food to look and taste good.
 
 Home-cooked single meals are scored on plating, color, ingredient pairing, nutrition balance, and heat and knife work, with one thing to try next time. The model cannot taste, so it judges only what it can see. Flavor is my call.
 
-<div class="fl" data-food="cooking"></div>
-
 It also tracks what I cook often and what I rarely touch. A seafood I have never made or a cuisine I have not tried becomes the next suggestion. When protein or vegetables run low, it picks dishes with video recipes from a list I put together.
-
-<div class="fl" data-food="ingredients"></div>
 
 <script src="/js/food-lab.js" defer></script>
 

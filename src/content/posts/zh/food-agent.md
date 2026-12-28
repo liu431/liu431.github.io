@@ -11,11 +11,11 @@ cover: /images/posts/dish-1.jpg
 
 <div class="keywords"><span class="tag">开源模型 Qwen</span><span class="tag">本地运行</span><span class="tag">零 API 费用</span><span class="tag">拍照全自动</span><span class="tag">结合健身数据</span></div>
 
-## 我的餐桌
+## 打开看看
 
-先放菜。下面这些是我挑出来的拿手菜，可以按蛋白质和哪一餐筛选，点开能看营养和应用给的评分。
+下面是照着我电脑上的应用做的可点击演示，数据来自我的真实记录，菜品照片挑了好看的放。点上面的三个标签页切换，筛选、排序、翻图表都可以试。
 
-<div class="fl" data-food="dishes"></div>
+<div class="ap" data-food="app"></div>
 
 ## 拍完照之后
 
@@ -50,11 +50,7 @@ cover: /images/posts/dish-1.jpg
 
 在家做的一人餐会按摆盘、颜色、食材搭配、营养比例、火候刀工五项打分，并给一条下次就能试的改进。模型尝不到味道，所以它只评看得见的部分，好不好吃还是我自己说了算。
 
-<div class="fl" data-food="cooking"></div>
-
 它还会盘点我常吃什么、很少碰什么：哪种海鲜没做过、哪个菜系没试过，就推荐下一道。缺蛋白质或者蔬菜不够的时候，也会从我挑好的菜谱里找几道配上做法视频。
-
-<div class="fl" data-food="ingredients"></div>
 
 <script src="/js/food-lab.js" defer></script>
 

@@ -1,109 +1,168 @@
-// 饮食文章里的可交互面板：菜品筛选、厨艺评分、常吃食材。数据来自 /data/food-lab.json
+// 饮食文章里的应用演示：照着「照片管家」的饮食界面做的可点击版本。数据来自 /data/food-lab.json
 (async () => {
-  const roots = document.querySelectorAll('[data-food]');
-  if (!roots.length) return;
+  const root = document.querySelector('[data-food="app"]');
+  if (!root) return;
   const data = await (await fetch('/data/food-lab.json')).json();
   const zh = document.documentElement.lang.startsWith('zh');
   const T = (a, b) => (zh ? a : b);
-  const PROTEIN = { red_meat: T('猪牛羊', 'Red meat'), poultry: T('鸡鸭', 'Poultry'), fish: T('鱼', 'Fish'), shellfish: T('虾贝', 'Shellfish'), egg: T('蛋', 'Egg'), soy: T('豆制品', 'Soy') };
-  const SLOT = { breakfast: T('早餐', 'Breakfast'), lunch: T('午餐', 'Lunch'), dinner: T('晚餐', 'Dinner') };
-  const DIM = { looks: T('摆盘', 'Plating'), color: T('颜色', 'Color'), variety: T('食材搭配', 'Pairing'), balance: T('营养比例', 'Balance'), technique: T('火候刀工', 'Technique') };
+  const P = (pair) => pair[zh ? 0 : 1];
 
-  const el = (tag, cls, text) => {
+  const TAG = {
+    issue: [T('问题', 'Issues'), { 油炸: 'Fried', 汉堡: 'Burger', 快餐: 'Fast food', 有加工肉: 'Processed meat', 热量高: 'High calorie', 蔬菜少: 'Low veg', 蛋白质少: 'Low protein', 脂肪占比高: 'High fat share', 主食占比高: 'High carb share' }],
+    slot: [T('哪一餐', 'Meal'), { breakfast: [ '早餐', 'Breakfast'], lunch: ['午餐', 'Lunch'], dinner: ['晚餐', 'Dinner'] }],
+    protein: [T('蛋白质', 'Protein'), { red_meat: ['猪牛羊', 'Red meat'], poultry: ['鸡鸭', 'Poultry'], fish: ['鱼', 'Fish'], shellfish: ['虾蟹贝', 'Shellfish'], egg: ['蛋', 'Egg'], soy: ['豆制品', 'Soy'] }],
+    cuisine: [T('菜系', 'Cuisine'), { chinese: ['中餐', 'Chinese'], western: ['西式简餐', 'Western'] }],
+  };
+  const tagName = (kind, v) => (kind === 'issue' ? T(v, TAG.issue[1][v] || v) : TAG[kind][1][v] ? P(TAG[kind][1][v]) : v);
+  const DIM = { looks: T('摆盘', 'Plating'), color: T('颜色', 'Color'), variety: T('食材搭配', 'Pairing'), balance: T('营养比例', 'Balance'), technique: T('火候刀工', 'Technique') };
+  const WEAK = { looks: T('摆盘', 'plating'), color: T('颜色', 'color'), variety: T('搭配', 'pairing'), balance: T('比例', 'balance'), technique: T('火候', 'technique') };
+  const METRIC = { kcal: [T('热量', 'Calories'), T('千卡', 'kcal')], protein_g: [T('蛋白质', 'Protein'), 'g'], veg_g: [T('蔬菜', 'Vegetables'), 'g'], fiber_g: [T('膳食纤维', 'Fiber'), 'g'], omega3_mg: ['Omega-3', 'mg'], fat_g: [T('脂肪', 'Fat'), 'g'], carb_g: [T('碳水', 'Carbs'), 'g'] };
+
+  const el = (tag, cls, ...kids) => {
     const n = document.createElement(tag);
     if (cls) n.className = cls;
-    if (text !== undefined) n.textContent = text;
+    n.append(...kids.filter((k) => k !== null && k !== undefined && k !== false));
     return n;
   };
-  const bar = (label, value, max, text, inner) => {
-    const row = el('div', 'fl-row');
-    const track = el('span', 'fl-track');
+  const button = (cls, on, onclick, ...kids) => {
+    const b = el('button', cls, ...kids);
+    b.type = 'button';
+    if (on !== null) b.setAttribute('aria-pressed', on);
+    b.onclick = onclick;
+    return b;
+  };
+  const panel = (title, note, ...kids) => el('section', 'ap-panel', el('div', 'ap-head', el('h4', '', title), note ? el('span', 'ap-muted', note) : null), ...kids);
+  const hbar = (label, value, max, text, inner, cls) => {
+    const track = el('span', 'ap-track');
     const fill = el('i'); fill.style.width = `${(value / max) * 100}%`; track.append(fill);
     if (inner !== undefined) { const b = el('b'); b.style.width = `${(inner / max) * 100}%`; track.append(b); }
-    row.append(el('span', 'fl-label', label), track, el('span', 'fl-num', text));
-    return row;
-  };
-  const chips = (options, current, pick) => {
-    const box = el('div', 'chips fl-chips');
-    for (const [key, label] of options) {
-      const b = el('button', key === current ? 'on' : '', label);
-      b.type = 'button'; b.setAttribute('aria-pressed', key === current);
-      b.onclick = () => pick(key);
-      box.append(b);
-    }
-    return box;
+    return el('div', `ap-row ${cls || ''}`, el('span', '', label), track, el('span', 'ap-num', String(text)));
   };
 
-  function dishes(root) {
-    const PAGE = 12;
-    const state = { protein: '', slot: '', sort: 'pick', shown: PAGE, open: null };
-    const match = (d, protein, slot) => (!protein || d.protein.includes(protein)) && (!slot || d.slot === slot);
-    // 每个选项后的数字 = 保持另一行筛选时能看到几道
-    const options = (map, count) => [['', T('全部', 'All')], ...Object.entries(map).map(([k, v]) => [k, `${v} ${count(k)}`]).filter(([k]) => count(k) || k === state.protein || k === state.slot)];
-    const set = (patch) => { Object.assign(state, { shown: PAGE, open: null }, patch); draw(); };
+  // ---------- 饮食与热量 ----------
+  const diet = { filter: 'all', tags: [], sort: 'pick', open: window.innerWidth > 600, shown: 6 };
+  const FILTERS = { all: [T('全部', 'All'), () => true], unhealthy: [T('不太健康', 'Less healthy'), (d) => d.health <= 75], combo: [T('搭配不佳', 'Unbalanced'), (d) => d.combo], dinner: [T('晚饭', 'Dinner'), (d) => d.slot === 'dinner'] };
+  const SORTS = { pick: [T('精选在前', 'Picks first'), null], cook: [T('厨艺分最高在前', 'Best cooking score'), (a, b) => b.score - a.score], worst: [T('最不健康在前', 'Least healthy first'), (a, b) => a.health - b.health], kcal: [T('热量最高在前', 'Most calories'), (a, b) => b.kcal - a.kcal] };
+  const tagsOf = (d) => [...d.issues.map((v) => `issue:${v}`), `slot:${d.slot}`, ...d.protein.map((v) => `protein:${v}`), ...(d.cuisine === 'other' ? [] : [`cuisine:${d.cuisine}`])];
 
-    function detail(d) {
-      const box = el('div', 'fl-detail');
-      box.append(el('p', 'fl-facts', T(`约 ${d.kcal} 千卡 · 蛋白质 ${d.protein_g} g · 蔬菜 ${d.veg_g} g`, `About ${d.kcal} kcal · protein ${d.protein_g} g · veg ${d.veg_g} g`)));
-      for (const [k, v] of Object.entries(d.dims)) box.append(bar(DIM[k], v, 10, v));
-      box.append(el('p', 'fl-tip', T(`下次可以试试：${d.tip_zh}`, `Next time: ${d.tip_en}`)));
-      return box;
+  const face = (value, max, label, [good, ok]) => {
+    const level = value >= good ? 0 : value >= ok ? 1 : 2;
+    return el('div', `ap-face lv${level}`, el('span', '', ['😋', '🙂', '😕'][level]), el('b', '', max === 100 ? String(value) : value.toFixed(1)), el('span', 'ap-muted', `${label} · ${P([['不错', 'good'], ['一般', 'fair'], ['要改进', 'needs work']][level])}`));
+  };
+  function card(d) {
+    const weak = Object.entries(d.dims).filter(([, v]) => v <= 4).map(([k]) => T(`${WEAK[k]}弱`, `weak ${WEAK[k]}`));
+    const img = el('img'); img.src = d.img; img.alt = T(d.zh, d.en); img.loading = 'lazy';
+    const more = el('details', 'ap-mini', el('summary', '', T('五项厨艺评分', 'Cooking scores')), ...Object.entries(d.dims).map(([k, v]) => hbar(DIM[k], v, 10, v)));
+    return el('article', 'ap-card', img, el('div', 'ap-body',
+      el('div', 'ap-faces', face(d.health, 100, T('健康分', 'Health'), [80, 60]), face(d.score, 10, T('厨艺分', 'Cooking'), [7, 5])),
+      el('div', 'ap-num', T(`${d.kcal} 千卡 · 蛋白质 ${d.protein_g} g · 脂肪 ${d.fat_g} g · 碳水 ${d.carb_g} g`, `${d.kcal} kcal · protein ${d.protein_g} g · fat ${d.fat_g} g · carbs ${d.carb_g} g`)),
+      el('div', 'ap-dish', T(d.zh, d.en)),
+      el('div', 'ap-tip', `→ ${T(d.tip_zh, d.tip_en)}`),
+      more,
+      el('div', 'ap-badges', ...weak.map((t) => el('span', 'ap-badge warn', t)), ...d.issues.map((t) => el('span', 'ap-badge bad', tagName('issue', t))),
+        el('span', 'ap-badge', tagName('slot', d.slot)), el('span', 'ap-badge', T('在家', 'Home')))));
+  }
+  function viewDiet(redraw) {
+    const set = (patch) => { Object.assign(diet, { shown: 6 }, patch); redraw(true); };
+    const list = data.dishes.filter((d) => FILTERS[diet.filter][1](d) && diet.tags.every((t) => tagsOf(d).includes(t)));
+    if (SORTS[diet.sort][1]) list.sort(SORTS[diet.sort][1]);
+    const count = {};
+    for (const d of list) for (const t of tagsOf(d)) count[t] = (count[t] || 0) + 1;
+    const chips = el('div', 'ap-toolbar', ...Object.entries(FILTERS).map(([k, [name]]) => button('ap-chip', diet.filter === k, () => set({ filter: k, tags: [] }), name)));
+    const tagBox = el('details', 'ap-tags', el('summary', '', el('b', '', T('按标签筛选', 'Filter by tag')), el('span', 'ap-muted', T(' · 可多选，同时满足', ' · pick several to narrow down'))));
+    tagBox.open = diet.open;
+    tagBox.ontoggle = () => { diet.open = tagBox.open; };
+    for (const [kind, [title]] of Object.entries(TAG)) {
+      const ids = Object.keys(count).filter((t) => t.startsWith(`${kind}:`)).sort((a, b) => count[b] - count[a]);
+      if (!ids.length) continue;
+      tagBox.append(el('div', 'ap-muted', title), el('div', 'ap-toolbar', ...ids.map((id) => {
+        const on = diet.tags.includes(id);
+        return button(`ap-chip ap-tag ${kind === 'issue' ? 'bad' : ''}`, on, () => set({ tags: on ? diet.tags.filter((x) => x !== id) : [...diet.tags, id] }), `${tagName(kind, id.slice(kind.length + 1))} `, el('small', '', String(count[id])));
+      })));
     }
-    function draw() {
-      const list = data.dishes.filter((d) => match(d, state.protein, state.slot));
-      if (state.sort !== 'pick') list.sort((a, b) => b[state.sort] - a[state.sort]);
-      const grid = el('div', 'fl-grid');
-      for (const d of list.slice(0, state.shown)) {
-        const open = state.open === d.img;
-        const card = el('button', open ? 'fl-card on' : 'fl-card');
-        card.type = 'button'; card.setAttribute('aria-expanded', open);
-        const img = el('img'); img.src = d.img; img.alt = T(d.zh, d.en); img.loading = 'lazy';
-        card.append(img, el('span', 'fl-name', T(d.zh, d.en)), el('span', 'fl-meta', T(`${d.kcal} 千卡 · 蛋白质 ${d.protein_g} g`, `${d.kcal} kcal · ${d.protein_g} g protein`)));
-        card.onclick = () => { state.open = open ? null : d.img; draw(); };
-        grid.append(card);
-        if (open) grid.append(detail(d));
-      }
-      const sort = chips([['pick', T('精选', 'Picks')], ['score', T('厨艺分', 'Cooking score')], ['protein_g', T('蛋白质', 'Protein')]], state.sort, (k) => set({ sort: k }));
-      sort.prepend(el('span', 'fl-hint', T('排序', 'Sort')));
-      const parts = [
-        chips(options(PROTEIN, (k) => data.dishes.filter((d) => match(d, k, state.slot)).length), state.protein, (k) => set({ protein: k })),
-        chips(options(SLOT, (k) => data.dishes.filter((d) => match(d, state.protein, k)).length), state.slot, (k) => set({ slot: k })),
-        sort,
-        el('p', 'fl-hint', T(`精选 ${list.length} 道，点一道看营养和厨艺评分`, `${list.length} picks. Tap one for nutrition and cooking scores`)),
-        grid,
-      ];
-      if (list.length > state.shown) {
-        const more = el('button', 'btn ghost fl-more', T('显示更多', 'Show more'));
-        more.type = 'button';
-        more.onclick = () => { state.shown += PAGE; draw(); };
-        parts.push(more);
-      }
-      root.replaceChildren(...parts);
-    }
-    draw();
+    if (diet.tags.length) tagBox.append(button('ap-link', null, () => set({ tags: [] }), T('清除标签', 'Clear tags')));
+    const select = el('select', '', ...Object.entries(SORTS).map(([k, [name]]) => new Option(name, k, false, diet.sort === k)));
+    select.onchange = () => set({ sort: select.value });
+    return [chips, tagBox, el('div', 'ap-toolbar', el('label', 'ap-muted', `${T('排序', 'Sort')} `, select), el('span', 'ap-muted ap-count', T(`${list.length} 张`, `${list.length} photos`))),
+      list.length ? el('div', 'ap-grid', ...list.slice(0, diet.shown).map(card)) : el('p', 'ap-muted', T('没有符合条件的照片，换个条件试试。', 'Nothing matches. Try another filter.')),
+      list.length > diet.shown ? button('ap-more', null, () => { diet.shown += 6; redraw(true); }, T('显示更多', 'Show more')) : null];
   }
 
-  function cooking(root) {
+  // ---------- 营养趋势 ----------
+  let span = 30;
+  function chart(key, days) {
+    const goal = data.trend.goal[key];
+    const max = Math.max(goal, ...days.map((d) => d[key][0] + d[key][1])) * 1.08;
+    const [name, unit] = METRIC[key];
+    const out = el('div', 'ap-muted ap-num', T('点柱子看某一天', 'Tap a bar to see that day'));
+    const cols = el('div', 'ap-cols', ...days.map((d) => {
+      const [real, fill] = d[key];
+      const a = el('i'); a.style.height = `${(real / max) * 100}%`;
+      const b = el('b'); b.style.height = `${(fill / max) * 100}%`;
+      const col = button('ap-col', null, () => { out.textContent = `${d.d} · ${real + fill} ${unit}${fill ? T(`（其中补全 ${fill}）`, ` (${fill} filled in)`) : ''}`; }, b, a);
+      col.setAttribute('aria-label', `${d.d} ${real + fill} ${unit}`);
+      return col;
+    }));
+    const line = el('span', 'ap-goal'); line.style.bottom = `${(goal / max) * 100}%`;
+    cols.append(line);
+    return panel(name, T(`目标 ${goal} ${unit}`, `Goal ${goal} ${unit}`), cols, el('div', 'ap-axis', el('span', '', days[0].d), el('span', '', days.at(-1).d)), out);
+  }
+  function viewTrends(redraw) {
+    const days = data.trend.days.slice(-span);
+    const status = { ok: [T('达标', 'On track'), 'good'], high: [T('偏高', 'High'), 'bad'], low: [T('偏低', 'Low'), 'warn'] };
+    return [
+      el('div', 'ap-toolbar', ...[14, 30].map((n) => button('ap-chip', span === n, () => { span = n; redraw(true); }, T(`最近 ${n} 天`, `Last ${n} days`)))),
+      panel(T('这周吃得怎么样', 'This week'), T('近 7 天日均 / 目标', '7-day daily average / goal'), ...data.trend.score.map((s) => el('div', 'ap-score',
+        el('span', '', METRIC[s.key][0]), el('span', 'ap-num', `${s.value} / ${s.goal} ${METRIC[s.key][1]}`), el('span', `ap-badge ${status[s.status][1]}`, status[s.status][0])))),
+      panel(T('接下来先改这几件', 'What to fix next'), null, ...data.trend.todo.map((x, i) => {
+        const v = x[zh ? 'zh' : 'en'];
+        return el('div', 'ap-todo', el('b', '', `${i + 1}. ${v[0]}`), zh ? el('div', 'ap-muted', v[1]) : null, el('div', 'ap-tip', `→ ${v.at(-1)}`));
+      })),
+      el('div', 'ap-legend ap-muted', el('span', 'k-real', T('实拍', 'Photographed')), el('span', 'k-fill', T('漏拍补全', 'Filled in')), el('span', 'k-goal', T('目标', 'Goal'))),
+      chart('kcal', days), chart('protein_g', days),
+      el('p', 'ap-muted', T('蛋白质目标会随训记里的训练量自动上调。', 'The protein target rises with the training volume logged in Xunji.')),
+    ];
+  }
+
+  // ---------- 厨艺 ----------
+  let group = 0;
+  function viewCooking(redraw) {
     const low = data.dims.reduce((a, b) => (b.value < a.value ? b : a));
-    const head = el('p', 'fl-facts', T(`近 ${data.days} 天给 ${data.rated} 道菜打过分，平均 ${data.average} / 10`, `${data.rated} dishes scored in the last ${data.days} days, average ${data.average} / 10`));
-    const rows = data.dims.map((d) => { const r = bar(DIM[d.key], d.value, 10, d.value); if (d === low) r.classList.add('low'); return r; });
-    root.replaceChildren(head, ...rows, el('p', 'fl-hint', T(`下一步重点练：${DIM[low.key]}`, `Working on next: ${DIM[low.key].toLowerCase()}`)));
+    const g = data.ingredients[group];
+    const max = Math.max(...g.items.map((i) => i.eaten));
+    const CUISINE = TAG.cuisine[1];
+    return [
+      panel(T('我的厨艺', 'My cooking'), T(`评了 ${data.rated} 道`, `${data.rated} dishes scored`),
+        el('div', 'ap-big', el('b', '', String(data.average)), el('span', 'ap-muted', T(' / 10 分。5 分是普通家常，7 分是用心且好看', ' / 10. 5 is everyday cooking, 7 is careful and good-looking'))),
+        el('div', 'ap-cols ap-weeks', ...data.weeks.map((w) => { const c = el('span', 'ap-col', el('small', '', String(w.score)), el('i')); c.lastChild.style.height = `${w.score * 9}%`; return c; })),
+        el('div', 'ap-axis', el('span', '', data.weeks[0].d), el('span', '', data.weeks.at(-1).d)),
+        ...data.dims.map((d) => hbar(DIM[d.key], d.value, 10, d.value, undefined, d.key === low.key ? 'low' : '')),
+        el('p', 'ap-tip', T(`先练「${DIM[low.key]}」`, `Work on ${DIM[low.key].toLowerCase()} first`)),
+        el('p', 'ap-muted', T('做得最多：', 'Cooked most: ') + data.repeats.map((r) => `${P([r.zh, r.en])} ×${r.n}`).join(T('、', ', ')))),
+      panel(T('常吃的食材', 'Ingredients'), T('深色部分是自己做的', 'dark = home-cooked'),
+        el('div', 'ap-toolbar', ...data.ingredients.map((x, i) => button('ap-chip', i === group, () => { group = i; redraw(true); }, P([x.zh, x.en])))),
+        ...g.items.map((i) => hbar(P([i.zh, i.en]), i.eaten, max, `${i.eaten} · ${i.cooked}`, i.cooked))),
+      panel(T('自己做的菜系', 'Cuisines I cook'), null, ...data.cuisines.map((c) => hbar(P(CUISINE[c.key] || [c.key, c.key]), c.n, data.cuisines[0].n, T(`${c.n} 餐`, `${c.n}`)))),
+      panel(T('下一道可以试试', 'Try next'), T('最近很少或还没做过', 'rarely or never made'), el('div', 'ap-ideas', ...data.ideas.map((x) => {
+        const [name, why, dish, skill] = x[zh ? 'zh' : 'en'];
+        return el('div', 'ap-idea', el('b', '', name), el('div', 'ap-muted', why), el('div', '', dish), el('div', 'ap-tip', T(`练：${skill}`, `Skill: ${skill}`)));
+      }))),
+    ];
   }
 
-  function ingredients(root) {
-    let on = 0;
-    const draw = () => {
-      const g = data.ingredients[on];
-      const max = Math.max(...g.items.map((i) => i.eaten));
-      root.replaceChildren(
-        chips(data.ingredients.map((x, i) => [i, T(x.zh, x.en)]), on, (i) => { on = i; draw(); }),
-        el('p', 'fl-hint', T(`近 ${data.days} 天吃过几次，深色部分是自己做的`, `Times eaten in the last ${data.days} days; the dark part is home-cooked`)),
-        ...g.items.map((i) => bar(T(i.zh, i.en), i.eaten, max, `${i.eaten} · ${i.cooked}`, i.cooked)),
-      );
-    };
-    draw();
+  // ---------- 外壳 ----------
+  const TABS = [[T('饮食与热量', 'Meals'), viewDiet], [T('营养趋势', 'Trends'), viewTrends], [T('厨艺', 'Cooking'), viewCooking]];
+  let tab = 0;
+  const nav = el('div', 'ap-tabs');
+  const screen = el('div', 'ap-screen');
+  screen.tabIndex = 0;
+  function draw(keep) {
+    const top = screen.scrollTop;
+    nav.replaceChildren(...TABS.map(([name], i) => { const b = button('', null, () => { tab = i; draw(); }, name); b.setAttribute('aria-selected', i === tab); b.setAttribute('role', 'tab'); return b; }));
+    screen.replaceChildren(...TABS[tab][1](draw).filter(Boolean));
+    screen.scrollTop = keep ? top : 0;
   }
-
-  const views = { dishes, cooking, ingredients };
-  for (const r of roots) views[r.dataset.food](r);
+  nav.setAttribute('role', 'tablist');
+  root.replaceChildren(el('div', 'ap-title', el('b', '', T('照片管家', 'Photo Manager')), el('span', 'ap-pill', T('🍱 饮食', '🍱 Food'))), nav, screen);
+  draw();
 })();

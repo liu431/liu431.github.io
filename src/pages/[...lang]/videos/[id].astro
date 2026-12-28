@@ -4,7 +4,7 @@ import videos from '../../../data/videos.json';
 import { ui, langs, type Lang, prefix } from '../../../i18n';
 import { fmtDate } from '../../../posts';
 export function getStaticPaths() {
-  return langs.flatMap((lang) => videos.map((v) => ({ params: { lang: lang === 'en' ? undefined : lang, id: v.id }, props: { video: v, lang } })));
+  return langs.flatMap((lang) => videos.map((v) => ({ params: { lang: lang === 'en' ? undefined : lang, id: v.slug }, props: { video: v, lang } })));
 }
 const lang = Astro.props.lang as Lang;
 const { video } = Astro.props as { video: (typeof videos)[number] };

@@ -23,12 +23,12 @@ export const projects = [
   { url: 'https://drive.google.com/file/d/1h4MBpGIwNw9DQ4gNoM26VsQ4PZWOzTKN/view', date: '2023', cover: 'interview', category: 'career' as const, source: 'PDF', tags: ['User research', 'Gen AI'], en: ['Tech interview prep in the Gen AI era', 'User research on interview prep and skill building.'], zh: ['生成式 AI 时代的面试准备', '关于技术面试准备与技能提升的用户研究。'] },
 ];
 
-// 公开演讲与教学（来自旧 Google Sites）
+// 公开演讲与教学（来自旧 Google Sites）；photo 放在 public/images/talks/
 export const talks = [
-  { when: "2024", en: ["Georgia Tech OMSCS Conference, Atlanta", "Talk on prototyping, building and growing a Gen AI side project."], zh: ["佐治亚理工 OMSCS 大会（亚特兰大）", "分享一个生成式 AI 副业项目从原型到增长的经验。"] },
-  { when: "2024", en: ["UChicago MACSS Career Symposium, Chicago", "Panelist on tech skills, job search and career development."], zh: ["芝加哥大学 MACSS 职业研讨会（芝加哥）", "圆桌嘉宾：技术能力、求职和职业发展。"] },
-  { when: "2021", en: ["REMI Model Users' Conference, Tampa", "Presented new software and model development to regional policy makers and analysts."], zh: ["REMI 经济模型用户大会（坦帕）", "向地方政策制定者和分析师介绍软件与模型的新进展。"] },
-  { when: "2020", en: ["Teaching assistant, University of Chicago", "Helped 40 students learn machine learning methods in Computational Modeling, with lab sessions in R and Python."], zh: ["芝加哥大学课程助教", "在 Computational Modeling 课上帮 40 名学生学机器学习方法，带 R 和 Python 实验课。"] },
+  { when: "2024", date: { en: "Apr 29 – May 1, 2024", zh: "2024 年 4 月 29 日 – 5 月 1 日" }, photo: "", en: ["Georgia Tech OMSCS Conference, Atlanta", "Talk on prototyping, building and growing a Gen AI side project."], zh: ["佐治亚理工 OMSCS 大会（亚特兰大）", "分享一个生成式 AI 副业项目从原型到增长的经验。"] },
+  { when: "2024", date: { en: "Feb 1, 2024", zh: "2024 年 2 月 1 日" }, photo: "uchicago-macss-panel", en: ["UChicago MACSS Career Symposium, Chicago", "Panelist on tech skills, job search and career development."], zh: ["芝加哥大学 MACSS 职业研讨会（芝加哥）", "圆桌嘉宾：技术能力、求职和职业发展。"] },
+  { when: "2021", date: { en: "Oct 21, 2021", zh: "2021 年 10 月 21 日" }, photo: "remi-conference", en: ["REMI Model Users' Conference, Tampa", "Presented new software and model development to regional policy makers and analysts."], zh: ["REMI 经济模型用户大会（坦帕）", "向地方政策制定者和分析师介绍软件与模型的新进展。"] },
+  { when: "2020", date: { en: "Spring 2020", zh: "2020 年春季" }, photo: "uchicago-teaching", en: ["Teaching assistant, University of Chicago", "Helped 40 students learn machine learning methods in Computational Modeling, with lab sessions in R and Python."], zh: ["芝加哥大学课程助教", "在 Computational Modeling 课上帮 40 名学生学机器学习方法，带 R 和 Python 实验课。"] },
 ];
 
 // 经历时间线（新的在前）。place 对应 about 页地图上的点；kind：这一段主要在做数据、代码还是打基础

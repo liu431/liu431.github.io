@@ -7,7 +7,7 @@ export const langPaths = () => langs.map((lang) => ({ params: { lang: lang === '
 export const ui = {
   en: {
     name: 'Li Liu', other: '中文',
-    home: 'Home', content: 'Content', article: 'Article', video: 'Video', project: 'Project', apps: 'Apps', about: 'About',
+    home: 'Home', speaking: 'Speaking', speakingIntro: 'I enjoy sharing what I know and learning from others at conferences and events. Happy to be invited to speak on:', speakingTopics: ['Gen AI product development', 'Data engineering and ML', 'Job search, interviews and growth'], seePhotos: 'See the photos', content: 'Content', article: 'Article', video: 'Video', project: 'Project', apps: 'Apps', about: 'About',
     hello: "Hi, I'm Li.",
     tagline: "Enterprise AI · AI productivity · Healthy living",
     intro: "Senior software engineer in New York, shipping production-grade LLM and agentic AI systems for the enterprise. Outside work, I love cooking and sports, from tennis and badminton to running and the gym, and share what I'm learning in tech.",
@@ -36,7 +36,7 @@ export const ui = {
   },
   zh: {
     name: '刘力 Li Liu', other: 'English',
-    home: '首页', content: '内容', article: '文章', video: '视频', project: '项目', apps: '应用', about: '关于我',
+    home: '首页', speaking: '演讲', speakingIntro: '喜欢在会议和活动上分享经验，也向同行学习。欢迎邀请我聊这些话题：', speakingTopics: ['生成式 AI 产品研发', '数据工程与机器学习', '求职面试与个人成长'], seePhotos: '看现场照片', content: '内容', article: '文章', video: '视频', project: '项目', apps: '应用', about: '关于我',
     hello: '你好，我是 Li。',
     tagline: "企业级 AI 落地 · AI 生产力 · 健康生活",
     intro: "来自上海乡下，现居纽约乡下。高级软件工程师，专注大模型与智能体（AI Agent）的企业级落地。工作之外爱好烹饪，健身、网球、羽毛球、跑步样样喜欢，也乐于分享技术学习心得。",

@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import { talks } from '../../data/site';
+import { ui, langPaths, type Lang } from '../../i18n';
+export const getStaticPaths = langPaths;
+const lang = Astro.props.lang as Lang;
+const t = ui[lang];
+const cover = talks.find((x) => x.photo)!.photo;
+---
+<Base lang={lang} title={t.speaking} description={t.speakingIntro} image={`/images/talks/${cover}.jpg`}>
+  <div class="prose">
+    <h1>{t.speaking}</h1>
+    <p>{t.speakingIntro}</p>
+    <div class="keywords">{t.speakingTopics.map((x) => <span class="tag">{x}</span>)}</div>
+    {talks.map((x) => (
+      <section class="talk">
+        <h2>{x[lang][0]}</h2>
+        <div class="meta"><time>{x.date[lang]}</time></div>
+        <p>{x[lang][1]}</p>
+        {x.photo && <img src={`/images/talks/${x.photo}.jpg`} alt={x[lang][0]} loading="lazy" />}
+      </section>
+    ))}
+  </div>
+</Base>
