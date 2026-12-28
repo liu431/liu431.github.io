@@ -1,4 +1,7 @@
 import { prefix } from '../i18n.ts';
+// Google Analytics 4 的衡量 ID（G- 开头），留空就不加载统计
+export const gaId: string = 'G-33ZM35Y0TC';
+
 export const links = [
   ['LinkedIn', 'https://www.linkedin.com/in/liu431/'],
   ['YouTube', 'https://www.youtube.com/@ai_with_li'],

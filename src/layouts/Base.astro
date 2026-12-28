@@ -1,6 +1,6 @@
 ---
 import { ui, prefix, type Lang } from '../i18n';
-import { links } from '../data/site';
+import { links, gaId } from '../data/site';
 import '../styles/global.css';
 interface Props { lang: Lang; title?: string; description?: string; image?: string; type?: string }
 const { lang, title, description, image = '/images/share.jpg', type = 'website' } = Astro.props;
@@ -30,6 +30,21 @@ const nav = [['', t.home], ['content/', t.content], ['speaking/', t.speaking]];
   <meta property="og:type" content={type} />
   <meta property="og:url" content={abs(path)} />
   <meta property="og:image" content={abs(image)} />
+  {/* 等页面加载完再取统计脚本：大陆连不上 Google 时不影响打开速度；本机预览不统计 */}
+  {gaId && (
+    <script is:inline define:vars={{ gaId, host: Astro.site?.hostname }}>
+      if (location.hostname === host) addEventListener('load', () => {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', gaId);
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+        document.head.append(s);
+      });
+    </script>
+  )}
 </head>
 <body>
   <header class="site">
