@@ -18,10 +18,13 @@ const videoRedirects = Object.fromEntries(
   videos.flatMap((v) => ['', '/zh'].map((p) => [`${p}/videos/${v.id}`, `${p}/videos/${v.slug}/`])),
 );
 
+// “关于我”已并入首页，旧链接跳过去
+const aboutRedirects = { '/about': '/', '/zh/about': '/zh/' };
+
 // 换了域名就改这里或设置 SITE_URL（用于分享预览、sitemap、RSS）
 export default defineConfig({
   site: process.env.SITE_URL || 'https://liu431.github.io',
-  redirects: videoRedirects,
+  redirects: { ...videoRedirects, ...aboutRedirects },
   integrations: [sitemap()],
   vite: { plugins: [appsIndex] },
 });

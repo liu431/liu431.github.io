@@ -1,24 +1,46 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Feed from '../../components/Feed.astro';
+import RouteMap from '../../components/RouteMap.astro';
+import { resume } from '../../data/site';
 import { ui, langPaths, type Lang, prefix } from '../../i18n';
 import { getFeed } from '../../feed';
 export const getStaticPaths = langPaths;
 const lang = Astro.props.lang as Lang;
 const t = ui[lang];
-const items = (await getFeed(lang)).slice(0, 8);
+const items = (await getFeed(lang)).slice(0, 4);
 ---
 <Base lang={lang}>
   <section class="hero">
     <div>
       <h1>{t.hello}</h1>
-      <p class="lead">{t.tagline}</p>
-      <p>{t.short}</p>
-      <div class="actions"><a class="btn" href={`${prefix(lang)}/content/`}>{t.read}</a><a class="btn ghost" href={`${prefix(lang)}/about/`}>{t.aboutMe}</a></div>
+      <p>{t.intro}</p>
+      <div class="actions"><a class="btn" href={`${prefix(lang)}/content/`}>{t.read}</a><a class="btn ghost" href="#journey">{t.myPath}</a></div>
     </div>
     <img class="portrait" src="/images/cover.jpg" alt="Li Liu" width="960" height="1200" />
   </section>
   <section class="pillars">{t.pillars.map(([h, p]) => <div><h3>{h}</h3><p>{p}</p></div>)}</section>
+  <div class="prose about">
+    <h2>{t.edgesTitle}</h2>
+    <ul>{t.edges.map(([h, p]) => <li><strong>{h}</strong>{lang === 'zh' ? '：' : ': '}{p}</li>)}</ul>
+    <h2 id="journey">{t.journey}</h2>
+    <RouteMap lang={lang} />
+    <ul class="journey">
+      {resume.journey.map((x) => (
+        <li>
+          <span class="badge" style={`background:${x.badge[1]}`} aria-hidden="true">{x.badge[0]}</span>
+          <div>
+            <div class="meta"><time>{x.when}</time>{x.kind.map((k) => <span class="tag">{t.kinds[k as keyof typeof t.kinds]}</span>)}</div>
+            <strong class="hl">{x.hl[lang]}</strong>
+            <div class="role">{lang === 'zh' && x.zhOrg ? x.zhOrg : x.org} · {x[lang][0]}</div>
+            {x[lang][1] && <p>{x[lang][1]}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+    <h2>{t.certs}</h2>
+    <ul>{resume.certs.map((c) => <li>{c}</li>)}</ul>
+  </div>
   <div class="head"><h2>{t.latest}</h2><a href={`${prefix(lang)}/content/`}>{t.all} →</a></div>
   <Feed items={items} lang={lang} />
 </Base>

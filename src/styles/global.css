@@ -160,3 +160,4 @@ footer p { margin:0 0 8px; }
 .dots button { width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,.55); box-shadow:0 0 3px rgba(0,0,0,.5); }
 .dots button.on { background:#fff; transform:scale(1.25); }
 @media (max-width:720px) { .talk { grid-template-columns:minmax(0,1fr); gap:14px; padding:24px 0; } }
+.prose.about { padding-top:0; } #journey { scroll-margin-top:110px; }

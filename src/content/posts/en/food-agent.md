@@ -50,9 +50,10 @@ Getting AI to produce a number is easy. Knowing whether it is right is hard. Tha
 3. **Learn from the mistakes**: AI looks for patterns in that feedback and revises the prompt and the checks, then I run it again.
 4. **Widen the scope**: once the results held up, I added more photos and kept reviewing and revising.
 
-The prompt is now on its seventh version. The reviews also turned up some funny mistakes:
+The prompt is now on its seventh version. Some of the mistakes I caught in review were pretty funny:
 
-- **Mistaking the supermarket for my table**: a meat case I photographed was logged as my meal. Now the model first has to answer "has this been served to me?", which turned up more than 180 "meals" I never ate.
+- **Billing me for the whole table**: I photographed a big dinner with friends, and it assumed I ate all of it. Now it estimates how many people are sharing and counts only my portion. If the guess is off, I can correct it.
+- **If I shot it, I must have eaten it**: cakes in a dessert shop window, raw meat in a supermarket case. I only took a photo because they looked good, and they were logged as meals. Now the model first has to answer "has this been served to me?", which turned up more than 180 "meals" I never ate.
 - **Telling me to add butter**: I was watching my fat intake, and it suggested finishing a dish with butter. Tips like that now get sent back.
 - **The checks get it wrong too**: the model wrote "no display case nearby," my code saw only "display case," and rejected it anyway.
 

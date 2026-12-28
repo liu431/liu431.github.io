@@ -11,7 +11,7 @@ const swap = (l: Lang) => (path.startsWith('/404') ? `${prefix(l)}/` : prefix(l)
 const abs = (p: string) => new URL(p, Astro.site).href;
 const fullTitle = title ? `${title} · ${t.name}` : `${t.name} · ${t.tagline}`;
 const desc = description ?? t.tagline;
-const nav = [['', t.home], ['content/', t.content], ['speaking/', t.speaking], ['about/', t.about]];
+const nav = [['', t.home], ['content/', t.content], ['speaking/', t.speaking]];
 ---
 <!doctype html>
 <html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
