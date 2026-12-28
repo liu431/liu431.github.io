@@ -10,7 +10,7 @@ export const ui = {
     home: 'Home', speaking: 'Speaking', speakingIntro: 'I enjoy sharing what I know and learning from others at conferences and events. Happy to be invited to speak on:', speakingTopics: ['Gen AI product development', 'Data engineering and ML', 'Job search, interviews and growth'], seePhotos: 'See the photos', photo: 'Photo', prevPhoto: 'Previous photo', nextPhoto: 'Next photo', content: 'Content', article: 'Article', video: 'Video', project: 'Project', apps: 'Apps', about: 'About',
     hello: "Hi, I'm Li.",
     tagline: "Enterprise AI · AI productivity · Healthy living",
-    intro: "Senior software engineer in New York, shipping production-grade LLM and agentic AI systems for the enterprise. Outside work, I love cooking and sports, from tennis and badminton to running and the gym, and share what I'm learning in tech.",
+    intro: "Senior software engineer in New York, shipping production-grade LLM and agentic AI systems for the enterprise. Outside work, I enjoy cooking, reading and working out. I've run six half marathons, recently took up tennis and badminton, and like sharing what I learn in tech.",
     read: 'See my work', aboutMe: 'About me',
     pillars: [
       ["Enterprise AI", "LLM, agentic AI and RAG systems, from prototype to production."],
@@ -32,14 +32,14 @@ export const ui = {
     watchOn: 'Watch on', bilibili: 'Bilibili',
     appsIntro: "AI agents for a better life.",
     openApp: 'Read more', journey: 'Experience', kinds: { data: 'Data', code: 'Code', math: 'Math' }, talks: 'Talks and teaching', certs: 'Certifications', code: 'Code', notFound: 'Page not found',
-    search: 'Search', searchHint: 'Search: LLM, system design…', found: '{n} results', noResult: 'Nothing found. Try another word.', searchError: 'Search failed to load. Please refresh.',
+    search: 'Search', searchHint: 'Search: AI, LLM, system design', found: '{n} results', noResult: 'Nothing found. Try another word.', searchError: 'Search failed to load. Please refresh.',
   },
   zh: {
     name: '刘力 Li Liu', other: 'English',
     home: '首页', speaking: '演讲', speakingIntro: '喜欢在会议和活动上分享经验，也向同行学习。欢迎邀请我聊这些话题：', speakingTopics: ['生成式 AI 产品研发', '数据工程与机器学习', '求职面试与个人成长'], seePhotos: '看现场照片', photo: '照片', prevPhoto: '上一张', nextPhoto: '下一张', content: '内容', article: '文章', video: '视频', project: '项目', apps: '应用', about: '关于我',
     hello: '你好，我是 Li。',
     tagline: "企业级 AI 落地 · AI 生产力 · 健康生活",
-    intro: "来自上海乡下，现居纽约乡下。高级软件工程师，专注大模型与智能体（AI Agent）的企业级落地。工作之外爱好烹饪，健身、网球、羽毛球、跑步样样喜欢，也乐于分享技术学习心得。",
+    intro: "来自上海乡下，现居纽约乡下。高级软件工程师，专注大模型与智能体（AI Agent）的企业级落地。工作之外爱好烹饪、阅读和健身，跑过 6 个半马，最近在学网球和羽毛球，也乐于分享技术学习心得。",
     read: '看内容', aboutMe: '关于我',
     pillars: [
       ["企业级 AI 落地", "大模型、智能体与 RAG，从原型验证到生产部署。"],
@@ -61,6 +61,6 @@ export const ui = {
     watchOn: '观看：', bilibili: '哔哩哔哩',
     appsIntro: "AI 智能体，让生活更美好。",
     openApp: '了解更多', journey: '经历', kinds: { data: '数据', code: '代码', math: '数学' }, talks: '演讲与教学', certs: '专业认证', code: '代码', notFound: '页面不存在',
-    search: '搜索', searchHint: '搜索：大模型、系统设计、护眼', found: '找到 {n} 条结果', noResult: '没有找到，换个词试试。', searchError: '搜索加载失败，请刷新页面。',
+    search: '搜索', searchHint: '搜索：AI、大模型、系统设计', found: '找到 {n} 条结果', noResult: '没有找到，换个词试试。', searchError: '搜索加载失败，请刷新页面。',
   },
 } as const;

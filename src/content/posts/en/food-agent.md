@@ -1,57 +1,61 @@
 ---
 title: "My personal AI agent for better nutrition"
-description: "It tracks my meals from photos and helps me manage and improve my nutrition."
+description: "I cook and take a photo. AI works out the nutrition, tracks the trends and helps me cook better."
 keywords: ["food", "饮食", "nutrition", "营养", "cooking", "厨艺", "health", "健康", "agent", "智能体", "local LLM", "本地大模型", "Ollama"]
 date: 2026-12-25
 category: health
 cover: /images/posts/dish-1.jpg
 ---
 
-I love cooking, and I take my training seriously. The longer I train, the clearer it gets that food and workouts are one subject, yet I could not tell by feel whether I was getting enough protein or using too much oil that week. I tried logging meals by hand and did not keep it up. I do photograph what I eat, though, so I built my own AI nutrition agent that starts from that photo.
+I love to cook, and I work out regularly. After a while I ran into a practical problem: I knew exactly how much I had trained, but I was guessing at how much I had eaten. Was that enough protein today? Too much oil this week? I could not say.
 
-<div class="keywords"><span class="tag">Open-source Qwen</span><span class="tag">Runs locally</span><span class="tag">Zero API cost</span><span class="tag">Fully automatic</span><span class="tag">Synced with training</span></div>
+I tried logging meals by hand. It was too much work and I did not keep it up. But I have always taken a photo when the food is ready, so I started there: I take the photo and AI does the rest. That became my nutrition agent.
 
-## Try the app
+<div class="keywords"><span class="tag">Open-source Qwen</span><span class="tag">Runs locally</span><span class="tag">Zero API cost</span><span class="tag">Automatic photo sync</span><span class="tag">Synced with training</span></div>
 
-This is a clickable replica of the app on my computer, filled with my real records and a selection of my better-looking dishes. Switch between the three tabs, filter, sort and tap the charts.
+## Try it
+
+This is a demo modeled on the app I use, and you can click around in it. The data comes from my real records. I cooked every dish, and picked the better-looking photos.
+
+Open a dish to see its nutrition, its scores and how to make it better next time. The other tabs show how I have been eating over the past month and how my cooking is doing.
 
 <div class="ap" data-food="app"></div>
 
-## After the photo
+## I take the photo, it does the work
 
-Taking the photo is my only job. It syncs through iCloud to my Mac at home, where a background job looks for new food photos every 3 minutes and queues them for Qwen, an open-source vision model running locally in Ollama. It names the dishes and estimates portions and nutrition. Progress is saved, so a restart does not lose work.
+Photos sync from my phone to my Mac at home. Every 3 minutes the app checks for new ones and hands them to Qwen, an open-source vision model. It names the dishes and estimates the portions, and the app works out calories, protein, fat and carbs. I do not have to touch anything.
 
-I wanted it to run on my own computer. Photos of my meals are personal, and I would rather not send them to someone else's server. It also means no API bill.
+The model runs on that same Mac, which I wanted from the start. Photos of every meal add up to a picture of someone's life, and I would rather not send mine to someone else's server. It also means no API bill, however many photos I take.
 
-## A small model gets things wrong, so it does not get the last word
+## Trusting a small model that makes mistakes
 
-A local model will misread a dish or a portion. My answer is to divide the work:
+I use a small 9B model, and it often gets a dish or a portion wrong. Before reaching for a bigger one, I divided up the work:
 
-- **The model looks**: it returns each dish in a fixed format, which code validates before saving.
-- **Code counts**: meal and daily totals are summed in code.
-- **Rules advise**: "what to fix this week" follows written rules and traces back to specific meals.
-- **I decide**: I can correct dishes, portions and oil, and my edits win.
+- **The model only looks**: what is on the plate, and roughly how much.
+- **Code does the math**: meal and daily totals are added up by the program.
+- **Advice follows rules**: if it says I ate too much fried food this week, it has to point to the meals.
+- **I have the last word**: when it is wrong I fix it, and my correction sticks.
 
-Any text inside a photo is treated as part of the picture, never as an instruction. Meals I forgot to shoot are filled in from my usual average for that meal and shown in grey, so measured and estimated are easy to tell apart.
+When I forget to take a photo, it fills in my usual average for that meal and shows it in grey, so an estimate never passes for a record.
 
-My main takeaway: most of the work of making AI useful happens around the model. Once it is clear what the model does, what code does and how mistakes get fixed, a 9B model is good enough for daily use.
+This was my biggest lesson from the project. For AI to help in daily life, the model only has to be good enough. The thought goes into which step to give it, and what happens when it is wrong.
 
-## Training data arrives on its own
+## Training more means eating enough
 
-I log strength training in Xunji, a Chinese workout app. Every 30 minutes my app pulls in workouts, body weight and body fat, read-only, so I never copy anything across.
+I log strength training in Xunji, a Chinese workout app. Every half hour my app syncs workouts, weight and body fat, so I never copy anything over.
 
-My protein target follows the training. Taking the first two weeks of records as a baseline, it looks at how much my weekly sets have grown over the last four weeks: the more I train, the closer the target moves to 2.0 g per kg of body weight. It only goes up, so one light week does not lower the bar.
+That lets my protein target follow my training. When the last four weeks are heavier than when I started logging, the target moves up, gradually approaching 2.0 g per kg of body weight. One light week does not bring it back down.
 
-It also checks two things for me: whether I really eat better on training days than on rest days, and whether the meal within 3 hours after a workout had enough protein.
+It also watches two things I tend to miss: whether I eat better on training days than on rest days, and whether the meal within 3 hours of a workout has enough protein.
 
-## The cooking keeps getting better too
+## Healthy, and good-looking too
 
-Hitting the numbers is the floor. I also want the food to look and taste good.
+Once the nutrition is right, I want the food to look and taste better.
 
-Home-cooked single meals are scored on plating, color, ingredient pairing, nutrition balance, and heat and knife work, with one thing to try next time. The model cannot taste, so it judges only what it can see. Flavor is my call.
+For meals I cook for myself at home, it scores plating, color, pairing, nutrition balance, and heat and knife work, then gives me one tip for next time, such as "dry the fish before searing so it does not stick." It cannot taste anything, so flavor is still up to me.
 
-It also tracks what I cook often and what I rarely touch. A seafood I have never made or a cuisine I have not tried becomes the next suggestion. When protein or vegetables run low, it picks dishes with video recipes from a list I put together.
+It also remembers what I cook often and what I rarely touch. Lately it has suggested scallops, to practice a good sear, and Mexican food, to practice making salsa. If I am short on vegetables one week, it picks a few dishes from recipes I have saved, along with the videos.
+
+At first I only wanted to know whether I was getting enough protein. Along the way, coding, training and cooking, three things I enjoy, became connected. Looking after my health and making each meal with care were already a pleasure. With AI, I have a clearer view of how I am doing.
 
 <script src="/js/food-lab.js" defer></script>
-
-What I enjoy most is that two things I love now feed each other: the code tells me more about what I eat, and the cooking keeps handing me new engineering problems.
