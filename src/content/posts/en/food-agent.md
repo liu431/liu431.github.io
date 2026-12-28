@@ -67,7 +67,7 @@ That is my biggest takeaway about building AI products. A workflow and a dashboa
 
 - **What to change first**: if I had fried food 3 times in 7 days, keep it to once next week. One tap shows which meals.
 - **What to cook next week**: it picks dishes for whatever nutrition I am short on from my two favorite YouTube cooking channels, [ShangshiKitchen](https://www.youtube.com/@shangshikitchen) and [Magic Ingredients](https://www.youtube.com/@MagicIngredients), with the videos to follow.
-- **Goals that follow my training**: it syncs my workouts from Xunji, a Chinese training app, and raises my protein target as my training volume goes up.
+- **Goals that follow my training**: it syncs my workouts from Xunji, a Chinese training app, and raises my protein target as my training volume goes up. It also checks whether I eat enough on training days. Awkwardly, I was getting less protein on those days than on rest days.
 
 Now, when I do my weekly review, I also look back at what I ate: whether the scores went up, whether I got closer to my goals, and what I could do better. Then I pick a dish or two from the recommendations to try next week.
 

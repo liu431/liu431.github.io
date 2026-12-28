@@ -107,10 +107,18 @@
   }
   function viewTrends(redraw) {
     const days = data.trend.days;
+    const tr = data.trend.training;
+    const goal = data.trend.goal.protein_g;
     const status = { ok: [T('达标', 'On track'), 'good'], high: [T('偏高', 'High'), 'bad'], low: [T('偏低', 'Low'), 'warn'] };
     return [
       panel(T('这周吃得怎么样', 'This week'), T('近 7 天日均 / 目标', '7-day daily average / goal'), ...data.trend.score.map((s) => el('div', 'ap-score',
         el('span', '', METRIC[s.key][0]), el('span', 'ap-num', `${s.value} / ${s.goal} ${METRIC[s.key][1]}`), el('span', `ap-badge ${status[s.status][1]}`, status[s.status][0])))),
+      panel(T('练过的日子吃得对吗', 'Eating right on training days?'), T('最近 30 天', 'Last 30 days'),
+        el('div', 'ap-muted', T(`日均蛋白质，目标 ${goal} g`, `Average daily protein, goal ${goal} g`)),
+        ...[[T('训练日', 'Training'), tr.train], [T('休息日', 'Rest'), tr.rest]].map(([name, x]) => hbar(name, x.protein_g, goal, `${x.protein_g} g`, undefined, x === tr.train ? 'low' : '')),
+        el('div', 'ap-score wide', el('span', '', T('训练日达标', 'Training days on goal')), el('span', 'ap-num', T(`${tr.train.hit} / ${tr.train.days} 天`, `${tr.train.hit} / ${tr.train.days} days`)), el('span', 'ap-badge warn', T('偏少', 'Low'))),
+        el('div', 'ap-score wide', el('span', '', T('练完 3 小时内吃够', 'Enough within 3 h after')), el('span', 'ap-num', T(`${tr.after.hit} / ${tr.after.total} 次`, `${tr.after.hit} / ${tr.after.total} times`)), el('span', 'ap-badge warn', T('偏少', 'Low'))),
+        el('div', 'ap-tip', `→ ${tr[zh ? 'zh' : 'en']}`)),
       panel(T('下周可以这样调整', 'Ideas for next week'), null, ...data.trend.todo.slice(0, 2).map((x, i) => {
         const v = x[zh ? 'zh' : 'en'];
         return el('div', 'ap-todo', el('b', '', `${i + 1}. ${v[0]}`), zh ? el('div', 'ap-muted', v[1]) : null, el('div', 'ap-tip', `→ ${v.at(-1)}`));
