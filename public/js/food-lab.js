@@ -126,7 +126,7 @@
         el('div', 'ap-axis', el('span', '', data.weeks[0].d), el('span', '', data.weeks.at(-1).d)),
         ...data.dims.map((d) => hbar(DIM[d.key], d.value, 10, d.value, undefined, d.key === low.key ? 'low' : '')),
         el('p', 'ap-tip', T(`先练「${DIM[low.key]}」`, `Work on ${DIM[low.key].toLowerCase()} first`))),
-      panel(T('下一道试试', 'Cook next'), null, el('p', 'ap-muted', data.need[zh ? 'zh' : 'en']), el('div', 'ap-ideas', ...data.recipes.map((x) => {
+      panel(T('下周试试', 'Try next week'), null, el('p', 'ap-muted', data.need[zh ? 'zh' : 'en']), el('div', 'ap-ideas', ...data.recipes.map((x) => {
         const [name, why, source] = x[zh ? 'zh' : 'en'];
         const a = el('a', 'ap-idea', el('span', 'ap-icon', x.icon), el('span', '', el('b', '', name), el('span', 'ap-muted', why), el('span', 'ap-watch', `▶ YouTube · ${source}`)));
         a.href = x.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
