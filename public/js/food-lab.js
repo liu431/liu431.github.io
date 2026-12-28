@@ -53,13 +53,17 @@
   const SORTS = { pick: [T('精选在前', 'Picks first'), null], cook: [T('厨艺分最高在前', 'Best cooking score'), (a, b) => b.score - a.score], protein: [T('蛋白质最高在前', 'Most protein'), (a, b) => b.protein_g - a.protein_g], kcal: [T('热量最低在前', 'Fewest calories'), (a, b) => a.kcal - b.kcal] };
   const goodOf = (d) => Object.keys(GOOD).filter((k) => GOOD[k][1](d));
 
-  const face = (value, max, label, [good, ok]) => {
-    const level = value >= good ? 0 : value >= ok ? 1 : 2;
+  const LEVEL = { health: [80, 60], score: [7, 5] };
+  const levelOf = (value, [good, ok]) => (value >= good ? 0 : value >= ok ? 1 : 2);
+  const pill = (label, value, level) => el('span', `ap-pill lv${level}`, `${label} `, el('b', '', value));
+  const face = (value, max, label, range) => {
+    const level = levelOf(value, range);
     return el('div', `ap-face lv${level}`, el('span', '', ['😋', '🙂', '😕'][level]), el('b', '', max === 100 ? String(value) : value.toFixed(1)), el('span', 'ap-muted', `${label} · ${P([['不错', 'good'], ['一般', 'fair'], ['要改进', 'needs work']][level])}`));
   };
   const photo = (d) => { const img = el('img'); img.src = d.img; img.alt = T(d.zh, d.en); img.loading = 'lazy'; return img; };
-  // 列表里只放小图、菜名和热量，细节点开再看
-  const card = (d, open) => button('ap-card', null, open, photo(d), el('span', 'ap-dish', T(d.zh, d.en)), el('span', 'ap-muted ap-num', T(`${d.kcal} 千卡 · 蛋白质 ${d.protein_g} g`, `${d.kcal} kcal · ${d.protein_g} g protein`)));
+  // 列表里放小图、菜名、热量和两个分数，细节点开再看
+  const card = (d, open) => button('ap-card', null, open, photo(d), el('span', 'ap-dish', T(d.zh, d.en)), el('span', 'ap-muted ap-num', T(`${d.kcal} 千卡 · 蛋白质 ${d.protein_g} g`, `${d.kcal} kcal · ${d.protein_g} g protein`)),
+    el('span', 'ap-pills ap-num', pill(T('健康', 'Health'), String(d.health), levelOf(d.health, LEVEL.health)), pill(T('厨艺', 'Cooking'), d.score.toFixed(1), levelOf(d.score, LEVEL.score))));
   function viewDish(d, back) {
     const weak = Object.entries(d.dims).filter(([, v]) => v <= 4).map(([k]) => T(`${WEAK[k]}弱`, `weak ${WEAK[k]}`));
     const cell = (v, unit, name) => el('div', '', el('b', '', String(v)), el('small', '', ` ${unit}`), el('div', 'ap-muted', name));
@@ -67,7 +71,7 @@
       el('article', 'ap-panel ap-detail', photo(d), el('h4', '', T(d.zh, d.en)),
         el('div', 'ap-badges', ...goodOf(d).map((k) => el('span', 'ap-badge good', GOOD[k][0])), ...weak.map((t) => el('span', 'ap-badge warn', t)), ...d.issues.map((t) => el('span', 'ap-badge warn', tagName('issue', t))), el('span', 'ap-badge', tagName('slot', d.slot))),
         el('div', 'ap-facts ap-num', cell(d.kcal, T('千卡', 'kcal'), T('热量', 'Calories')), cell(d.protein_g, 'g', T('蛋白质', 'Protein')), cell(d.fat_g, 'g', T('脂肪', 'Fat')), cell(d.carb_g, 'g', T('碳水', 'Carbs'))),
-        el('div', 'ap-faces', face(d.health, 100, T('健康分', 'Health'), [80, 60]), face(d.score, 10, T('厨艺分', 'Cooking'), [7, 5])),
+        el('div', 'ap-faces', face(d.health, 100, T('健康分', 'Health'), LEVEL.health), face(d.score, 10, T('厨艺分', 'Cooking'), LEVEL.score)),
         ...Object.entries(d.dims).map(([k, v]) => hbar(DIM[k], v, 10, v)),
         el('div', 'ap-next', el('b', '', T('下次试试', 'Next time')), el('div', '', T(d.tip_zh, d.tip_en))))];
   }
@@ -79,7 +83,7 @@
     const chips = el('div', 'ap-toolbar ap-filters', ...Object.entries(FILTERS).map(([k, [name]]) => button('ap-chip', diet.filter === k, () => set({ filter: k }), name)));
     const select = el('select', '', ...Object.entries(SORTS).map(([k, [name]]) => new Option(name, k, false, diet.sort === k)));
     select.onchange = () => set({ sort: select.value });
-    return [chips, el('div', 'ap-toolbar', el('label', 'ap-muted', `${T('排序', 'Sort')} `, select), el('span', 'ap-muted ap-count', T(`${list.length} 道菜`, `${list.length} dishes`))),
+    return [chips, el('div', 'ap-toolbar', el('label', 'ap-muted', `${T('排序', 'Sort')} `, select), el('span', 'ap-muted ap-count', T(`${list.length} 道菜 · 点图看详情`, `${list.length} · tap for details`))),
       list.length ? el('div', 'ap-grid', ...list.map((d) => card(d, () => { diet.dish = d; diet.top = screen.scrollTop; redraw(0); }))) : el('p', 'ap-muted', T('没有符合的菜。', 'Nothing matches.'))];
   }
 

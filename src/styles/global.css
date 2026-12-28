@@ -103,6 +103,7 @@ footer p { margin:0 0 8px; }
 .ap-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
 .ap-filters { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-inline:-12px; padding-inline:12px; } .ap-filters button { flex:none; }
 .ap .ap-card { display:flex; flex-direction:column; text-align:left; padding:0 0 8px; border-radius:14px; overflow:hidden; } .ap-card span { padding:0 10px; line-height:1.4; } .ap-card .ap-dish { margin:7px 0 2px; } .ap-card .ap-muted { font-size:12px; }
+.ap-card .ap-pills { display:flex; flex-wrap:wrap; gap:4px; margin-top:auto; padding-top:7px; } .ap-card .ap-pill { padding:1px 7px; border-radius:99px; font-size:12px; white-space:nowrap; background:#e3f4ea; } .ap-card .ap-pill.lv1 { background:#fbf0d9; } .ap-card .ap-pill.lv2 { background:#fbe6e2; }
 .prose .ap img { width:100%; aspect-ratio:1; object-fit:cover; margin:0; border-radius:0; display:block; }
 .prose .ap .ap-detail img { aspect-ratio:4/3; border-radius:10px; }
 .ap-detail { display:grid; gap:10px; } .ap-detail .ap-row, .ap-detail .ap-badges { margin:0; } .prose .ap .ap-detail h4 { font-size:18px; }

@@ -7,7 +7,7 @@ category: health
 cover: /images/posts/dish-1.jpg
 ---
 
-Since 2018, whenever a meal looked good, I have taken a photo before eating it. I had a lovely plan: one day, when life slowed down, I would make a cup of tea, go through them one by one, and properly analyze everything I had eaten.
+Since 2018, I have been taking a photo before I eat, whether it is something I made up in my own kitchen or a meal out. We are what we eat, so what goes in each day seemed worth keeping a record of. I also had a lovely plan: one day, when life slowed down, I would make a cup of tea, go through them one by one, and properly analyze everything I had eaten.
 
 Eight years later there are more than two thousand meals in my phone. Life has not slowed down. But AI showed up first, and it is open source and free.
 
