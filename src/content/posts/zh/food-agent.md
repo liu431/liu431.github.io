@@ -7,71 +7,55 @@ category: health
 cover: /images/posts/dish-1.jpg
 ---
 
-我喜欢自己做饭。为了管好、改善自己的营养，我做了个私人 AI 智能体：手机拍张照，它记营养、指出该改什么，再给菜打分。
+我喜欢下厨，也在认真健身。练得越久越发现，吃和练分不开：今天蛋白质够不够、这周油是不是放多了，凭感觉说不准。手动记饮食我试过，坚持不下来。好在每顿饭我本来就会拍一张，于是我做了一个自己的 AI 营养管家，让它从这张照片开始干活。
 
 <div class="keywords"><span class="tag">开源模型 Qwen</span><span class="tag">本地运行</span><span class="tag">零 API 费用</span><span class="tag">拍照全自动</span><span class="tag">结合健身数据</span></div>
 
-## 我做的应用
+## 我的餐桌
 
-<div class="screens">
-<a href="/images/posts/food-agent-filter.jpg"><img src="/images/posts/food-agent-filter.jpg" alt="按标签筛选我做的菜" /></a>
-<a href="/images/posts/food-agent-filter-salmon.jpg"><img src="/images/posts/food-agent-filter-salmon.jpg" alt="筛选三文鱼" /></a>
-</div>
+先放菜。下面这些是我挑出来的拿手菜，可以按蛋白质和哪一餐筛选，点开能看营养和应用给的评分。
 
-左：标签筛选，按厨艺分排序。右：点一下“三文鱼”。
+<div class="fl" data-food="dishes"></div>
 
-## 菜品
+## 拍完照之后
 
-<div class="gallery">
-<figure><img src="/images/posts/dish-1.jpg" alt="三文鱼卤鸡肉糙米饭" loading="lazy" /><figcaption>三文鱼卤鸡肉糙米饭</figcaption></figure>
-<figure><img src="/images/posts/dish-2.jpg" alt="三文鱼时蔬炒糙米" loading="lazy" /><figcaption>三文鱼时蔬炒糙米</figcaption></figure>
-<figure><img src="/images/posts/dish-3.jpg" alt="鸡肉羽衣甘蓝糙米盘" loading="lazy" /><figcaption>鸡肉羽衣甘蓝糙米盘</figcaption></figure>
-<figure><img src="/images/posts/dish-4.jpg" alt="羊排烩饭" loading="lazy" /><figcaption>羊排烩饭</figcaption></figure>
-<figure><img src="/images/posts/dish-5.jpg" alt="虾仁肉丸汤面" loading="lazy" /><figcaption>虾仁肉丸汤面</figcaption></figure>
-<figure><img src="/images/posts/dish-6.jpg" alt="燕麦水果坚果早餐" loading="lazy" /><figcaption>燕麦水果坚果早餐</figcaption></figure>
-<figure><img src="/images/posts/dish-7.jpg" alt="三文鱼菠菜泡菜糙米盘" loading="lazy" /><figcaption>三文鱼菠菜泡菜糙米盘</figcaption></figure>
-<figure><img src="/images/posts/dish-8.jpg" alt="香煎三文鱼配时蔬糙米" loading="lazy" /><figcaption>香煎三文鱼配时蔬糙米</figcaption></figure>
-<figure><img src="/images/posts/dish-9.jpg" alt="炸虾肉丸炒面" loading="lazy" /><figcaption>炸虾肉丸炒面</figcaption></figure>
-<figure><img src="/images/posts/dish-10.jpg" alt="牛肉彩椒炒面" loading="lazy" /><figcaption>牛肉彩椒炒面</figcaption></figure>
-<figure><img src="/images/posts/dish-11.jpg" alt="番茄炒蛋红烧排骨饭" loading="lazy" /><figcaption>番茄炒蛋红烧排骨饭</figcaption></figure>
-<figure><img src="/images/posts/dish-12.jpg" alt="菠菜水煮蛋全麦吐司" loading="lazy" /><figcaption>菠菜水煮蛋全麦吐司</figcaption></figure>
-</div>
+我只做一件事：拍照。照片经 iCloud 同步到家里的 Mac，后台每 3 分钟看一次有没有新的食物照片，有就排队交给本地的开源视觉模型 Qwen（通过 Ollama 运行），认菜、估份量、算营养。任务进度存在本机，程序中途重启也能接着做。
 
-## 为什么做这个
+我坚持让它在自己的电脑上跑。三餐照片是很私人的东西，不想交给别人的服务器，顺带也省掉了 API 费用。
 
-我在健身，也在学做饭。想知道蛋白质够不够、油是不是多了、手艺有没有长进，靠手动记录坚持不了几天。照片我本来就会拍，所以让 AI 从照片开始干活。
+## 小模型会看错，那就别全听它的
 
-## 整条链路
+本地小模型认错菜、估错分量是常事。我的办法是分工：
 
-1. **拍照**：手机拍完经 iCloud 同步到 Mac。
-2. **发现**：后台每 3 分钟增量扫描一次照片图库（只读，查的是副本）。
-3. **排队**：新的食物照片进入任务队列，进度写进 SQLite，程序重启后接着跑。
-4. **识别**：Ollama 里的开源视觉模型 Qwen 3.5（9B）认菜、估份量和营养、给在家做的菜打分。
-5. **分析**：汇总成趋势和每周建议，和训记的训练记录对起来看。
+- **模型负责看**：按固定格式返回每道菜的结果，代码先校验再入库。
+- **代码负责算**：一餐、一天的合计都由代码求和，不让模型心算。
+- **规则负责建议**：“这周先改什么”按写明的规则生成，能追到是哪几顿饭出的问题。
+- **我说了算**：菜名、份量、用油都可以手动改，改过的以我为准。
 
-全部在自己的电脑上完成：没有 API 账单，照片也不用交给第三方。
+照片里如果有文字，也只当画面内容，不会被当成指令执行。漏拍的那几餐，会按我平时同一餐的平均补上，在图里用灰色标出来，哪些是实拍、哪些是估的一眼分得清。
 
-## 让小模型靠得住
+做下来我最大的体会是：让 AI 好用，功夫大多在模型外面。哪些事交给模型、哪些交给代码、出错了怎么改回来，这些想清楚了，9B 的小模型也能天天用。
 
-9B 的本地模型会出错，所以我没有让它说了算：
+## 训练数据自己跑进来
 
-- **结构化输出**：模型必须按固定的数据结构返回 JSON，代码再做校验。
-- **算术交给代码**：每道菜的数值由模型估，一餐和一天的合计由代码求和。
-- **建议走固定规则**：“这周先改什么”由可解释的规则生成，能追到具体哪几顿。
-- **人可以改**：认错的菜、份量、用油都能手动修正，修正优先于模型结果。
-- **提示词带版本号**：改了提示词，旧的缓存结果会自动失效。
-- **防图中文字干扰**：照片里出现的文字一律不当作指令。
+我用训记记录力量训练。应用每 30 分钟自动读一次训练记录和体重体脂，只读不写，不用我两边抄。
 
-## 跟着训练走的目标
+蛋白质目标也跟着训练走。它以开始记录的头两周为基准，看最近四周的训练组数涨了多少：练得越多，目标越往每公斤体重 2.0 克靠。目标只升不降，偶尔一周练得少，标准不会跟着松下来。
 
-应用同步训记的训练记录。以刚开始记录的两周为基准，最近四周的训练组数涨得越多，蛋白质目标就越往每公斤体重 2.0 克靠，只升不降。它还会单独比较训练日和休息日吃得怎么样，以及练完 3 小时内有没有补够蛋白质。
+它还会帮我对两件事：训练日是不是真的比休息日吃得好，练完 3 小时内那顿有没有吃够蛋白质。
 
-## 厨艺怎么打分
+## 厨艺也要一直往上走
 
-在家做的一人餐按摆盘、颜色、食材搭配、营养比例、火候刀工五项打分。模型看不到味道，所以只评看得见的部分，并给一条下次能做到的改进。
+营养达标只是底线，我还想把饭做得好看、好吃。
 
-![](/images/posts/food-agent-cooking.jpg)
+在家做的一人餐会按摆盘、颜色、食材搭配、营养比例、火候刀工五项打分，并给一条下次就能试的改进。模型尝不到味道，所以它只评看得见的部分，好不好吃还是我自己说了算。
 
-![](/images/posts/food-agent-ingredients.jpg)
+<div class="fl" data-food="cooking"></div>
 
-常吃和很少做的食材一眼能看出来，应用会据此推荐下一道可以学的菜。
+它还会盘点我常吃什么、很少碰什么：哪种海鲜没做过、哪个菜系没试过，就推荐下一道。缺蛋白质或者蔬菜不够的时候，也会从我挑好的菜谱里找几道配上做法视频。
+
+<div class="fl" data-food="ingredients"></div>
+
+<script src="/js/food-lab.js" defer></script>
+
+对我来说，这个应用最有意思的地方，是把两件喜欢的事接到了一起：写代码让我更懂自己吃了什么，做饭又不断给我出新的技术问题。

@@ -10,7 +10,7 @@ date: 2026-10-21
 translated: true
 ---
 
-I used to be very short-sighted. After EVO ICL surgery my vision reached 20/13 (1.5), and I also started to rethink and correct my old habits. Facing a computer every day, eye strain is an unavoidable "work injury" that comes with a programmer's salary. So after the surgery I kept learning from AI tutors and collecting daily eye-care habits, which I have put together here.
+After EVO ICL surgery my vision reached 20/13 (1.5), and I also started to rethink and correct my old habits. Facing a computer every day, eye strain is an unavoidable "work injury" that comes with a programmer's salary. So after the surgery I kept learning from AI tutors and collecting daily eye-care habits, which I have put together here.
 
 1. **Breaks and rhythm**: the 20-20-20 rule says that every 20 minutes of screen time, look at something about 6 meters away for at least 20 seconds. Willpower alone is easy to forget. I tried several apps and now use LookAway, set to lock the screen for 1 minute every 20 minutes, with blink reminders turned on. Staring into the distance is boring, so I use that minute for a few squats or a horse stance, moving eyes and body together.
 2. **WFH setup**: I upgraded to a 4K monitor. Text has no jagged edges, my eyes don't keep refocusing, and long coding sessions are much less tiring. Keep the screen low enough that you look slightly down: the eyelids cover more of the eye and moisture evaporates less, while looking level or up dries them more. A screen facing the window reflects glare, and sitting with your back to it or facing it puts strong light in the way. A desk at a right angle to the window, lit from the side, is most comfortable.

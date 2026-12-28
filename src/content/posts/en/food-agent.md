@@ -7,71 +7,55 @@ category: health
 cover: /images/posts/dish-1.jpg
 ---
 
-I love cooking. To manage and improve my nutrition, I built a personal AI agent: I take a phone photo, it logs the nutrition, tells me what to fix and scores the dish.
+I love cooking, and I take my training seriously. The longer I train, the clearer it gets that food and workouts are one subject, yet I could not tell by feel whether I was getting enough protein or using too much oil that week. I tried logging meals by hand and did not keep it up. I do photograph what I eat, though, so I built my own AI nutrition agent that starts from that photo.
 
 <div class="keywords"><span class="tag">Open-source Qwen</span><span class="tag">Runs locally</span><span class="tag">Zero API cost</span><span class="tag">Fully automatic</span><span class="tag">Synced with training</span></div>
 
-## The app I built
+## From my table
 
-<div class="screens">
-<a href="/images/posts/food-agent-filter.jpg"><img src="/images/posts/food-agent-filter.jpg" alt="Tag filters for my own dishes" /></a>
-<a href="/images/posts/food-agent-filter-salmon.jpg"><img src="/images/posts/food-agent-filter-salmon.jpg" alt="Filtered to salmon" /></a>
-</div>
+Food first. These are my favorite plates. Filter by protein or meal, and tap one to see its nutrition and the scores the app gave it.
 
-Left: filter by tag, sorted by cooking score. Right: one tap on salmon. The app is in Chinese.
+<div class="fl" data-food="dishes"></div>
 
-## Dishes
+## After the photo
 
-<div class="gallery">
-<figure><img src="/images/posts/dish-1.jpg" alt="Salmon, braised chicken and brown rice" loading="lazy" /><figcaption>Salmon, braised chicken and brown rice</figcaption></figure>
-<figure><img src="/images/posts/dish-2.jpg" alt="Salmon with vegetable fried brown rice" loading="lazy" /><figcaption>Salmon with vegetable fried brown rice</figcaption></figure>
-<figure><img src="/images/posts/dish-3.jpg" alt="Chicken, kale and brown rice plate" loading="lazy" /><figcaption>Chicken, kale and brown rice plate</figcaption></figure>
-<figure><img src="/images/posts/dish-4.jpg" alt="Lamb chops with rice" loading="lazy" /><figcaption>Lamb chops with rice</figcaption></figure>
-<figure><img src="/images/posts/dish-5.jpg" alt="Shrimp and meatball noodle soup" loading="lazy" /><figcaption>Shrimp and meatball noodle soup</figcaption></figure>
-<figure><img src="/images/posts/dish-6.jpg" alt="Oatmeal with fruit and nuts" loading="lazy" /><figcaption>Oatmeal with fruit and nuts</figcaption></figure>
-<figure><img src="/images/posts/dish-7.jpg" alt="Salmon, spinach, kimchi and brown rice" loading="lazy" /><figcaption>Salmon, spinach, kimchi and brown rice</figcaption></figure>
-<figure><img src="/images/posts/dish-8.jpg" alt="Pan-seared salmon with greens and brown rice" loading="lazy" /><figcaption>Pan-seared salmon with greens and brown rice</figcaption></figure>
-<figure><img src="/images/posts/dish-9.jpg" alt="Fried noodles with shrimp and meatballs" loading="lazy" /><figcaption>Fried noodles with shrimp and meatballs</figcaption></figure>
-<figure><img src="/images/posts/dish-10.jpg" alt="Beef and pepper fried noodles" loading="lazy" /><figcaption>Beef and pepper fried noodles</figcaption></figure>
-<figure><img src="/images/posts/dish-11.jpg" alt="Tomato egg and braised rib rice" loading="lazy" /><figcaption>Tomato egg and braised rib rice</figcaption></figure>
-<figure><img src="/images/posts/dish-12.jpg" alt="Spinach and egg on whole-grain toast" loading="lazy" /><figcaption>Spinach and egg on whole-grain toast</figcaption></figure>
-</div>
+Taking the photo is my only job. It syncs through iCloud to my Mac at home, where a background job looks for new food photos every 3 minutes and queues them for Qwen, an open-source vision model running locally in Ollama. It names the dishes and estimates portions and nutrition. Progress is saved, so a restart does not lose work.
 
-## Why I built it
+I wanted it to run on my own computer. Photos of my meals are personal, and I would rather not send them to someone else's server. It also means no API bill.
 
-I lift, and I am learning to cook. I wanted to know whether I was getting enough protein, using too much oil, and actually improving, but I never kept up manual logging. I already photograph my food, so I let AI start from the photo.
+## A small model gets things wrong, so it does not get the last word
 
-## The pipeline
+A local model will misread a dish or a portion. My answer is to divide the work:
 
-1. **Capture**: a phone photo syncs to my Mac through iCloud.
-2. **Detect**: a background job scans the photo library every 3 minutes (read-only, on a copy).
-3. **Queue**: new food photos become jobs stored in SQLite, so work resumes after a restart.
-4. **Recognize**: the open-source vision model Qwen 3.5 (9B), running in Ollama, names dishes, estimates portions and nutrition, and scores home cooking.
-5. **Analyze**: results become trends and weekly advice, matched with my workout log.
+- **The model looks**: it returns each dish in a fixed format, which code validates before saving.
+- **Code counts**: meal and daily totals are summed in code.
+- **Rules advise**: "what to fix this week" follows written rules and traces back to specific meals.
+- **I decide**: I can correct dishes, portions and oil, and my edits win.
 
-Everything runs on my own computer: no API bill, and no photos handed to a third party.
+Any text inside a photo is treated as part of the picture, never as an instruction. Meals I forgot to shoot are filled in from my usual average for that meal and shown in grey, so measured and estimated are easy to tell apart.
 
-## Making a small model dependable
+My main takeaway: most of the work of making AI useful happens around the model. Once it is clear what the model does, what code does and how mistakes get fixed, a 9B model is good enough for daily use.
 
-A 9B local model makes mistakes, so it does not get the last word:
+## Training data arrives on its own
 
-- **Structured output**: the model returns JSON in a fixed schema, which the code validates.
-- **Code does the arithmetic**: the model estimates each dish; meal and daily totals are summed in code.
-- **Advice follows fixed rules**: "what to fix this week" is explainable and traces back to specific meals.
-- **I can correct it**: dishes, portions and oil can be edited, and my edits win.
-- **Versioned prompts**: changing a prompt invalidates old cached results.
-- **Text in photos is ignored as instructions.**
+I log strength training in Xunji, a Chinese workout app. Every 30 minutes my app pulls in workouts, body weight and body fat, read-only, so I never copy anything across.
 
-## Targets that follow my training
+My protein target follows the training. Taking the first two weeks of records as a baseline, it looks at how much my weekly sets have grown over the last four weeks: the more I train, the closer the target moves to 2.0 g per kg of body weight. It only goes up, so one light week does not lower the bar.
 
-The app syncs my workout log. Using the first two weeks as a baseline, the more my weekly sets grow over the last four weeks, the closer my protein target moves to 2.0 g per kg of body weight, and it never moves down. It also compares training days with rest days, and checks for protein within 3 hours after a workout.
+It also checks two things for me: whether I really eat better on training days than on rest days, and whether the meal within 3 hours after a workout had enough protein.
 
-## How cooking is scored
+## The cooking keeps getting better too
 
-Home-cooked single meals are scored on plating, color, ingredient pairing, nutrition balance, and heat and knife work. The model cannot taste, so it judges only what is visible and gives one thing to try next time.
+Hitting the numbers is the floor. I also want the food to look and taste good.
 
-![](/images/posts/food-agent-cooking.jpg)
+Home-cooked single meals are scored on plating, color, ingredient pairing, nutrition balance, and heat and knife work, with one thing to try next time. The model cannot taste, so it judges only what it can see. Flavor is my call.
 
-![](/images/posts/food-agent-ingredients.jpg)
+<div class="fl" data-food="cooking"></div>
 
-What I cook often and rarely is visible at a glance, and the app suggests the next dish to learn.
+It also tracks what I cook often and what I rarely touch. A seafood I have never made or a cuisine I have not tried becomes the next suggestion. When protein or vegetables run low, it picks dishes with video recipes from a list I put together.
+
+<div class="fl" data-food="ingredients"></div>
+
+<script src="/js/food-lab.js" defer></script>
+
+What I enjoy most is that two things I love now feed each other: the code tells me more about what I eat, and the cooking keeps handing me new engineering problems.

@@ -10,7 +10,7 @@ export const ui = {
     home: 'Home', content: 'Content', article: 'Article', video: 'Video', project: 'Project', apps: 'Apps', about: 'About',
     hello: "Hi, I'm Li.",
     tagline: "Enterprise AI · AI productivity · Healthy living",
-    intro: "I'm from Shanghai. Senior software engineer in New York, shipping production-grade LLM and agentic AI systems for the enterprise. Outside work, I love cooking and working out, and share what I'm learning in tech.",
+    intro: "Senior software engineer in New York, shipping production-grade LLM and agentic AI systems for the enterprise. Outside work, I love cooking and sports, from tennis and badminton to running and the gym, and share what I'm learning in tech.",
     read: 'See my work', aboutMe: 'About me',
     pillars: [
       ["Enterprise AI", "LLM, agentic AI and RAG systems, from prototype to production."],
@@ -20,6 +20,7 @@ export const ui = {
     edgesTitle: "Strengths",
     edges: [
       ["Zero-to-one AI products", "Enterprise AI products from zero to one, plus my own AI learning platform."],
+      ["Product and user insight", "An engineer with a product mindset: I start from the user and the use case, then choose the technology."],
       ["Data and ML foundation", "Math and economics background; years in data engineering and machine learning."],
       ["AI-native workflows", "I build with agents and AI coding tools daily and share best practices."],
       ["Audience", "7k+ LinkedIn followers, a YouTube channel, and host of an AI book club."],
@@ -38,7 +39,7 @@ export const ui = {
     home: '首页', content: '内容', article: '文章', video: '视频', project: '项目', apps: '应用', about: '关于我',
     hello: '你好，我是 Li。',
     tagline: "企业级 AI 落地 · AI 生产力 · 健康生活",
-    intro: "来自上海乡下，现居纽约乡下。高级软件工程师，专注大模型与智能体（AI Agent）的企业级落地。工作之外，爱好烹饪和健身，也喜欢分享技术学习心得。",
+    intro: "来自上海乡下，现居纽约乡下。高级软件工程师，专注大模型与智能体（AI Agent）的企业级落地。工作之外爱好烹饪，健身、网球、羽毛球、跑步样样喜欢，也乐于分享技术学习心得。",
     read: '看内容', aboutMe: '关于我',
     pillars: [
       ["企业级 AI 落地", "大模型、智能体与 RAG，从原型验证到生产部署。"],
@@ -48,6 +49,7 @@ export const ui = {
     edgesTitle: "核心优势",
     edges: [
       ["AI 产品 0 到 1", "从 0 到 1 打造企业级 AI 产品，也独立做过 AI 学习平台。"],
+      ["产品与用户洞察", "做工程也懂产品：先想清楚用户是谁、卡在哪里，再决定用什么技术。"],
       ["数据与机器学习底座", "数学与经济学背景，多年数据工程与机器学习实践。"],
       ["AI 原生工作流", "日常用智能体与 AI 编程工具开发，沉淀并分享最佳实践。"],
       ["内容影响力", "LinkedIn 7000+ 关注者，YouTube 频道，AI 读书会组织者。"],

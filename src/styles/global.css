@@ -83,3 +83,24 @@ footer p { margin:0 0 8px; }
   .feed a { gap:12px; } .feed img { width:96px; } .feed h3 { font-size:16px; } .feed p { display:none; }
   .gallery { gap:6px; } .gallery figcaption { display:none; }
 }
+/* 饮食文章的可交互面板 */
+.fl { margin:16px 0 24px; }
+.fl-chips { margin:0 0 10px; align-items:center; }
+.fl-hint { font-size:13px; color:var(--soft); margin:4px 0 10px; }
+.fl-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; grid-auto-flow:dense; }
+.fl-card { font:inherit; color:var(--ink); text-align:left; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:0 0 8px; overflow:hidden; cursor:pointer; display:flex; flex-direction:column; min-width:0; }
+.fl-card.on { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent); }
+.prose .fl-card img { width:100%; aspect-ratio:1; object-fit:cover; margin:0; border-radius:0; }
+.fl-name { font-size:13px; font-weight:600; line-height:1.4; padding:6px 8px 0; }
+.fl-meta { font-size:12px; color:var(--soft); line-height:1.4; padding:2px 8px 0; }
+.fl-detail { grid-column:1/-1; background:var(--tint); border-radius:12px; padding:14px 16px; }
+.prose .fl p.fl-facts { margin:0 0 10px; font-weight:600; font-size:14px; }
+.prose .fl p.fl-tip { margin:10px 0 0; font-size:14px; }
+.fl-row { display:grid; grid-template-columns:8.5em 1fr 4.5em; gap:10px; align-items:center; font-size:13px; margin:6px 0; }
+.fl-track { position:relative; height:12px; background:var(--card); border:1px solid var(--line); border-radius:99px; overflow:hidden; }
+.fl-track i, .fl-track b { position:absolute; top:0; bottom:0; left:0; background:var(--accent); }
+.fl-track i:not(:last-child) { opacity:.35; }
+.fl-row.low i { background:#e8692a; }
+.fl-num { text-align:right; color:var(--soft); }
+.fl-more { font:inherit; cursor:pointer; display:block; margin:14px auto 0; }
+@media (max-width:480px) { .fl-grid { gap:6px; } .fl-meta { font-size:11px; } .fl-row { grid-template-columns:7em 1fr 3.8em; } }
