@@ -10,7 +10,7 @@ export const ui = {
     home: 'Home', speaking: 'Speaking', speakingIntro: 'I enjoy sharing what I know and learning from others at conferences and events. Happy to be invited to speak on:', speakingTopics: ['Gen AI product development', 'Data engineering and ML', 'Job search, interviews and growth'], seePhotos: 'See the photos', photo: 'Photo', prevPhoto: 'Previous photo', nextPhoto: 'Next photo', content: 'Content', article: 'Article', video: 'Video', project: 'Project', apps: 'Apps', about: 'About',
     hello: "Hi, I'm Li.",
     tagline: "Enterprise AI · AI productivity · Healthy living",
-    intro: "Senior software engineer in New York. I delivered AI projects inside a Fortune 50 company, and now build LLM and agentic AI systems at an AI startup, helping large insurers handle claims faster and better. Outside work, I enjoy cooking, reading and working out. I've run six half marathons, recently took up tennis and badminton, and like sharing what I learn in tech.",
+    intro: "Senior software engineer in New York. I delivered AI projects inside a Fortune 50 company, and now build LLM and agentic AI systems at an AI startup, helping large insurers handle claims faster and better. Outside work, I enjoy cooking, reading and working out. A few years ago I could barely run 1 km; I've now finished six half marathons, and I'm learning tennis and badminton. I also like sharing what I learn in tech.",
     read: 'See my work', aboutMe: 'About me',
     pillars: [
       ["Enterprise AI", "LLM, agentic AI and RAG systems, from prototype to production."],
@@ -39,7 +39,7 @@ export const ui = {
     home: '首页', speaking: '演讲', speakingIntro: '喜欢在会议和活动上分享经验，也向同行学习。欢迎邀请我聊这些话题：', speakingTopics: ['生成式 AI 产品研发', '数据工程与机器学习', '求职面试与个人成长'], seePhotos: '看现场照片', photo: '照片', prevPhoto: '上一张', nextPhoto: '下一张', content: '内容', article: '文章', video: '视频', project: '项目', apps: '应用', about: '关于我',
     hello: '你好，我是 Li。',
     tagline: "企业级 AI 落地 · AI 生产力 · 健康生活",
-    intro: "来自上海乡下，现居纽约乡下。高级软件工程师，在财富 50 强企业负责过 AI 落地项目，目前在一家 AI 创业公司，用大模型和智能体（AI Agent）帮大型保险公司提升理赔的效率和质量。工作之外爱好烹饪、阅读和健身，跑过 6 个半马，最近在学网球和羽毛球，也乐于分享技术学习心得。",
+    intro: "来自上海乡下，现居纽约乡下。高级软件工程师，在财富 50 强企业负责过 AI 落地项目，目前在一家 AI 创业公司，用大模型和智能体（AI Agent）帮大型保险公司提升理赔的效率和质量。工作之外爱好烹饪、阅读和健身。几年前最多跑 1 公里，如今已经跑完 6 个半马，最近又在学网球和羽毛球。也乐于分享技术学习心得。",
     read: '看内容', aboutMe: '关于我',
     pillars: [
       ["企业级 AI 落地", "大模型、智能体与 RAG，从原型验证到生产部署。"],
